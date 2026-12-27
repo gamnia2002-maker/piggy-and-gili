@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit && tsc -p tsconfig.engine.json",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "check:text": "node scripts/check-text.mjs"
+    "check:text": "node scripts/check-text.mjs",
+    "bake:sprites": "node scripts/bake-sprites.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.96.0",

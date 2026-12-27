@@ -1,0 +1,74 @@
+[
+  {
+    "key": "chihuahua-berry/berry-east",
+    "path": "/sprites/v0.1.1/chihuahua-berry/berry-east.png",
+    "width": 256,
+    "height": 256
+  },
+  {
+    "key": "chihuahua-berry/berry-east-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-berry/berry-east-silhouette.png",
+    "width": 256,
+    "height": 256
+  },
+  {
+    "key": "chihuahua-berry/berry-north",
+    "path": "/sprites/v0.1.1/chihuahua-berry/berry-north.png",
+    "width": 256,
+    "height": 256
+  },
+  {
+    "key": "chihuahua-berry/berry-north-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-berry/berry-north-silhouette.png",
+    "width": 256,
+    "height": 256
+  },
+  {
+    "key": "chihuahua-berry/berry-south",
+    "path": "/sprites/v0.1.1/chihuahua-berry/berry-south.png",
+    "width": 256,
+    "height": 256
+  },
+  {
+    "key": "chihuahua-berry/berry-south-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-berry/berry-south-silhouette.png",
+    "width": 256,
+    "height": 256
+  },
+  {
+    "key": "chihuahua-berry/berry-west",
+    "path": "/sprites/v0.1.1/chihuahua-berry/berry-west.png",
+    "width": 256,
+    "height": 256
+  },
+  {
+    "key": "chihuahua-berry/berry-west-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-berry/berry-west-silhouette.png",
+    "width": 256,
+    "height": 256
+  },
+  {
+    "key": "piggy/piggy-east",
+    "path": "/sprites/v0.1.1/piggy/piggy-east.png",
+    "width": 256,
+    "height": 320
+  },
+  {
+    "key": "piggy/piggy-north",
+    "path": "/sprites/v0.1.1/piggy/piggy-north.png",
+    "width": 256,
+    "height": 320
+  },
+  {
+    "key": "piggy/piggy-south",
+    "path": "/sprites/v0.1.1/piggy/piggy-south.png",
+    "width": 256,
+    "height": 320
+  },
+  {
+    "key": "piggy/piggy-west",
+    "path": "/sprites/v0.1.1/piggy/piggy-west.png",
+    "width": 256,
+    "height": 320
+  }
+]

@@ -1,5 +1,15 @@
+import { berrySpriteUrl } from '../renderer/sprites'
 import { dogShapes, type Dog } from '../renderer/characters'
 export function Portrait({ dog, owned }: { dog: Dog; owned: boolean }) {
+  if (dog.id === 'berry') {
+    return (
+      <img
+        alt=""
+        src={berrySpriteUrl('south', !owned)}
+        style={{ objectFit: 'contain', width: '100%', height: '100%' }}
+      />
+    )
+  }
   return (
     <svg aria-hidden="true" viewBox="0 0 100 100" strokeLinejoin="round">
       {dogShapes(dog).map(
