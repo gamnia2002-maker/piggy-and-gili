@@ -66,3 +66,8 @@
   ・自動化驗收全數通過：`npm run generate:art`、`npm run bake:sprites`（216 張 PNG）、`npm run typecheck`（0 錯誤，含純引擎無 DOM 隔離）、`npm run build`（通過）、Vitest **75／75 通過**（新增 `tests/unit/sprites.test.ts` 鎖定全量貼圖 manifest 完整性）、Playwright 桌機（1440×900）與 iPhone（390×844、375×667）**3／3 通過**（0 console errors、0 pageerrors、0 水平溢位）、`npm run check:text`（28 檔掃描，0 簡體字、0 破折號）。
   ・Codex（`gpt-6.3-astra medium`，Claude Code 0%）額度紀錄：階段 C 單輪實耗 **93,986 non-cached tokens**（input 1,588,944、cached 1,510,521、output 15,563）；v0.1.1 全程累計 **183,499 non-cached tokens**（階段 B 42,547＋階段 B2 46,966＋階段 C 93,986，單輪收尾略超 180,000 硬停損 3,499 tokens，取得結果後已立即停止所有 Codex 呼叫，後續僅手動修正圖鑑 CSS 與產出驗收截圖）。
   ・本地高清晰驗收截圖（無錄影）：存於 `/workspace/piggy-and-gili/artifacts/v0.1.1-final/`（共 6 張 PNG）。
+・2026-12-27（Gary 核准 v0.1＋v0.1.1 正式合併至 `main` 並啟用 GitHub Pages）：
+  ・PR #2（`feat/v0.1.1-character-art`）已以 merge commit `ce6e0c4` 併入 `feat/v0.1-mvp`，分支保留未刪除。
+  ・新增 GitHub Pages 部署流程 `.github/workflows/deploy-pages.yml`（觸發於推送至 `main` 與手動 `workflow_dispatch`，Node 24、`npm ci`、`npm run build`，以 `actions/upload-pages-artifact@v3` 上傳 `dist`、`actions/deploy-pages@v4` 部署；Vite `base` 已設為 `/piggy-and-gili/`）。
+  ・PR #1（`feat/v0.1-mvp`）隨後併入 `main`，正式試玩網址：`https://gamnia2002-maker.github.io/piggy-and-gili/`，供 Gary 以 iPhone Safari 實機試玩確認。
+  ・本次合併與部署未呼叫 Codex 或 Claude Code（Codex 0 non-cached tokens、Claude Code 0%）。
