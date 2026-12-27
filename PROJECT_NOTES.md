@@ -33,3 +33,10 @@
 
 ## 版本進度紀錄
 ・2026-12-27：建立公開儲存庫 `gamnia2002-maker/piggy-and-gili` 與 `feat/v0.1-mvp` 分支，鎖定 v0.1 規格與專案初始化。
+・2026-12-27（v0.1 MVP 完成並開立 PR #1，待 Gary 核准）：
+  ・純引擎與資料層（`src/data/`、`src/engine/`）：完成 16 道四階段餐飲菜單、16 件雙區傢俱、完整 20 隻特色吉娃娃（普通 8、稀有 6、史詩 4、傳說 2）、28×22 等角海邊世界地圖、BFS 尋路與防卡路檢查、idempotency key 金流防重、雙人協作訂單上限（2 至 4 筆）與最高 15% 默契小費加成、600 G 盲盒共同保底（首抽必新、4 抽必新、10 抽必史詩以上、25 抽必傳說）、重複轉爪印碎片與兌換、5 級親密度養成。
+  ・iOS Safari 存檔防呆（`src/storage/saveStore.ts`）：實作 `IDBDatabase` `onclose`／`InvalidStateError` 自動重連重試、`dirty`-only 自動存檔與節流精準錯誤提示。
+  ・2.5D 等角世界與介面（`src/renderer/`、`src/ui/`、`src/App.tsx`）：PixiJS 8 海邊小屋（進屋屋頂與前牆平滑淡出）、復古「一福一吉」餐車酒吧、戶外暖黃燈串與動態海岸波浪、白天／黃昏／星空三段光影、Piggy（粉色小豬頭帽）與 GiLi（奶茶色吉娃娃帽）四方向分層動畫與一鍵切換、20 隻吉娃娃場景漫步與點擊撫摸互動、iPhone 直式優先觸控介面、手機三步驟防誤觸佈置流程、純黑剪影吉娃娃圖鑑。
+  ・自動化驗收全數通過：`npm run typecheck`（0 錯誤，含 `tsconfig.engine.json`）、`npm run build`（通過）、Vitest 70／70 通過、Playwright 桌機（1440×900）與 iPhone（390×844、375×667）3／3 通過（0 pageerrors、0 console errors、0 水平溢位）、`npm run check:text`（0 簡體字、0 破折號）。
+  ・Codex（`gpt-6.3-astra medium`）實耗：第一輪 74,396 non-cached tokens，第二輪 116,422 non-cached tokens，總計 190,818 non-cached tokens（第二輪單輪收尾略超 180,000 硬停損 10,818 tokens，完成後立即停止所有 Codex 呼叫）；Claude Code 0%。
+  ・本地靜態截圖（無錄影）：存於 `/workspace/piggy-and-gili/artifacts/v0.1/`（共 8 張 PNG）。

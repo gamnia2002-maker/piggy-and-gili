@@ -1,0 +1,448 @@
+import { Application, Sprite, Texture } from 'pixi.js'
+import { chihuahuas } from '../data/chihuahuas'
+import { menus } from '../data/menus'
+import { isInsideHouse, walkable, zoneAt, type Point } from '../data/mapLayout'
+import { definition, footprint } from '../engine/layout'
+import { useGameStore } from '../state/useGameStore'
+import { advance } from '../ui/order'
+import { cell, iso } from './isoMath'
+import { Art, cream, ink, noise, wood } from './art'
+import { dogArt, person } from './characters'
+
+const state = useGameStore.getState
+function layer(w: number, h: number) {
+  const canvas = document.createElement('canvas')
+  canvas.width = w
+  canvas.height = h
+  const c = canvas.getContext('2d')!
+  c.lineJoin = 'round'
+  c.lineCap = 'round'
+  return new Art(c)
+}
+export class SeasideWorldRenderer {
+  private app?: Application
+  private canvas = document.createElement('canvas')
+  private roof = layer(1400, 1100)
+  private truck = layer(1200, 850)
+  private base = layer(2700, 1800)
+  private sky = layer(1, 1)
+  private front = layer(1, 1)
+  private sprites: Sprite[] = []
+  private camera = { x: 40, y: 315 }
+  private scale = 1
+  private width = 0
+  private height = 0
+  private ratio = Math.min(window.devicePixelRatio || 1, 2)
+  private fade = 1
+  private lighting = ''
+  private hits: { p: Point; action: () => void; h: number }[] = []
+  private motion = new Map<string, Point & { dir: string }>()
+  private hearts: { p: Point; start: number }[] = []
+  private stopped = false
+  private frame = 0
+  private last = 0
+  private focus = 'all'
+  async mount(host: HTMLElement) {
+    const app = new Application()
+    try {
+      if (!window.WebGLRenderingContext) throw Error()
+      await app.init({
+        preference: 'webgl',
+        antialias: true,
+        resolution: this.ratio,
+        backgroundColor: 0x5da9c6,
+        autoStart: false,
+      })
+      if (this.stopped) {
+        app.destroy(true)
+        return
+      }
+      this.app = app
+      this.canvas = app.canvas
+    } catch {
+      this.app = undefined
+    }
+    if (this.stopped) return
+    host.replaceChildren(this.canvas)
+    this.canvas.setAttribute('aria-label', '海邊世界，點地面移動，拖曳探索')
+    this.events()
+    this.draw(performance.now())
+  }
+  destroy() {
+    this.stopped = true
+    cancelAnimationFrame(this.frame)
+    this.app?.destroy(true, { children: true, texture: true, textureSource: true })
+    this.canvas.remove()
+  }
+  center(mode = 'all') {
+    this.focus = mode
+    const w = this.width,
+      h = this.height
+    this.camera =
+      mode === 'house' ? { x: 60, y: 185 } : mode === 'bar' ? { x: -90, y: 392 } : { x: 42, y: 307 }
+    this.scale = mode === 'all' ? Math.min(h / 938, w / 680, 1.42) : Math.min(h / 540, w / 465, 1.85)
+    if (mode === 'all' && w < 600) this.camera = { x: -65, y: 298 }
+  }
+  zoom(k: number, x = this.width / 2, y = this.height / 2) {
+    const s = this.scale
+    this.scale = Math.max(0.25, Math.min(2.8, s * k))
+    this.camera.x += (x - this.width / 2) * (1 / s - 1 / this.scale)
+    this.camera.y += (y - this.height / 2) * (1 / s - 1 / this.scale)
+  }
+  private events() {
+    const c = this.canvas
+    let down: Point | undefined,
+      drag = false,
+      origin: Point
+    c.onpointerdown = (e) => {
+      c.setPointerCapture(e.pointerId)
+      down = { x: e.clientX, y: e.clientY }
+      origin = { ...this.camera }
+      drag = false
+    }
+    c.onpointermove = (e) => {
+      if (!down) return
+      const dx = e.clientX - down.x,
+        dy = e.clientY - down.y
+      if (Math.hypot(dx, dy) > 6) drag = true
+      if (drag)
+        this.camera = {
+          x: Math.max(-640, Math.min(875, origin.x - dx / this.scale)),
+          y: Math.max(-120, Math.min(820, origin.y - dy / this.scale)),
+        }
+    }
+    c.onpointercancel = () => {
+      down = undefined
+    }
+    c.onpointerup = (e) => {
+      if (!down) return
+      down = undefined
+      if (drag) return
+      const x = (e.clientX - this.width / 2) / this.scale + this.camera.x,
+        y = (e.clientY - this.height / 2) / this.scale + this.camera.y,
+        s = state()
+      if (s.selection) return s.previewFurniture(cell(x, y))
+      const hit = this.hits
+        .slice()
+        .reverse()
+        .find(({ p, h }) => Math.abs(p.x - x) < Math.max(23, 16 / this.scale) && y >= p.y - h && y <= p.y + 7)
+      if (hit) hit.action()
+      else s.move(cell(x, y))
+    }
+    c.onwheel = (e) => {
+      e.preventDefault()
+      this.zoom(Math.exp(-e.deltaY * 0.001), e.clientX, e.clientY)
+    }
+  }
+  private resize(w: number, h: number) {
+    this.width = w
+    this.height = h
+    this.center(this.focus)
+    this.sky = layer(w * this.ratio, h * this.ratio)
+    this.front = layer(w * this.ratio, h * this.ratio)
+    if (this.app) {
+      this.app.renderer.resize(w, h)
+      for (const sprite of this.sprites) sprite.destroy({ texture: true, textureSource: true })
+      this.sprites = [this.sky, this.base, this.front].map((a) =>
+        this.app!.stage.addChild(new Sprite(Texture.from(a.c.canvas))),
+      )
+    } else {
+      this.canvas.width = w * this.ratio
+      this.canvas.height = h * this.ratio
+    }
+  }
+  private draw = (now: number) => {
+    this.frame = requestAnimationFrame(this.draw)
+    if (now - this.last < 30) return
+    const dt = Math.min(0.12, (now - this.last) / 1000)
+    this.last = now
+    const w = window.innerWidth,
+      h = window.innerHeight
+    if (w !== this.width || h !== this.height) this.resize(w, h)
+    const { world: s, selection } = state(),
+      l = s.lighting,
+      t = now / 1000
+    const selected = s.pieces.find((p) => p.id === selection?.id)
+    const zone = selected && definition(selected.type)?.zone
+    const pos = s.players[s.active].position
+    const inside = zone ? zone === 'house' : isInsideHouse(pos.x, pos.y)
+    this.fade += ((inside ? 0.14 : 1) - this.fade) * (1 - Math.exp(-dt * 7))
+    const a = this.front,
+      c = a.c,
+      b = this.sky,
+      z = this.scale,
+      r = this.ratio
+    const ox = w / 2 - this.camera.x * z,
+      oy = h / 2 - this.camera.y * z
+    const changed = this.lighting !== l
+    if (changed) {
+      this.lighting = l
+      this.base.c.clearRect(0, 0, 2700, 1800)
+      this.roof.c.clearRect(0, 0, 1400, 1100)
+      this.roof.at(600, 300, () => this.roof.house(l !== 'day'), 2)
+      this.truck.c.clearRect(0, 0, 1200, 850)
+      this.truck.at(900, 0, () => this.truck.truck(l !== 'day'), 2)
+      this.base.at(1125, 375, () => this.base.backdrop(l), 1.5)
+    }
+    const night = l === 'night',
+      sun = l === 'sunset'
+    // 海面與角色各自更新，地形只在光影切換時重畫。
+    const g = b.c.createLinearGradient(0, 0, 0, h * r)
+    const colors = night
+      ? ['#172944', '#266183', '#183a66']
+      : sun
+        ? ['#f8a074', '#f7bd86', '#519cae']
+        : ['#5da9c6', '#79dcd8', '#42b3cf']
+    colors.forEach((v, i) => g.addColorStop(i / 2, v))
+    b.c.fillStyle = g
+    b.c.fillRect(0, 0, w * r, h * r)
+    b.at(
+      ox * r,
+      oy * r,
+      () => {
+        for (let i = 0; i < 1100; i++) {
+          const x = noise(i) * 3400 - 1600 + Math.sin(i + t) * 6,
+            y = noise(i + 605) * 2200 - 850
+          b.oval(x, y, 3 + noise(i + 30) * 22, 1 + noise(i) * 2, i % 3 ? '#ffffff44' : '#11669622')
+          if (i % 9 === 0) {
+            b.c.globalAlpha = 0.6 + 0.4 * Math.sin(t * 2 + i)
+            b.poly(cream, [
+              x - 6,
+              y,
+              x - 1,
+              y - 1,
+              x,
+              y - 8,
+              x + 1,
+              y - 1,
+              x + 6,
+              y,
+              x + 1,
+              y + 1,
+              x,
+              y + 8,
+              x - 1,
+              y + 1,
+            ])
+            b.c.globalAlpha = 1
+          }
+        }
+        for (let k = 0; k < 4; k++) {
+          const pts: number[] = []
+          for (let i = 0; i < 275; i++) {
+            const p = iso(i / 10, 19.9 + k * 0.38 + Math.sin(t * 1.7 + i * 0.12 + k) * 0.14)
+            pts.push(p.x, p.y)
+          }
+          b.line(['#fffef5', '#d6fffa99', '#42bdc680', '#f6fffe80'][k], k === 2 ? 14 : 3, ...pts)
+        }
+        for (const [x, y] of [
+          [-525, 85],
+          [661, 309],
+          [-362, 660],
+          [466, 752],
+        ]) {
+          b.at(x, y + 4 * Math.sin(t + x), () => {
+            b.oval(0, 6, 47, 5, '#23799666')
+            b.poly(wood, [-34, -7, 35, -7, 21, 5, -24, 5], ink)
+            b.line(ink, 3, 0, -7, 0, -77)
+            b.poly(cream, [-4, -70, -4, -13, -33, -13])
+            b.poly('#fc8358', [4, -61, 4, -13, 35, -13])
+            b.poly('#ffcf59', [1, -77, 21, -70, 1, -65])
+          })
+        }
+      },
+      z * r,
+    )
+    c.clearRect(0, 0, c.canvas.width, c.canvas.height)
+    this.hits = []
+    a.at(
+      ox * r,
+      oy * r,
+      () => {
+        if (zone)
+          for (let x = 2; x <= 16; x++)
+            for (let y = 2; y <= 15; y++)
+              if (zoneAt({ x, y }) === zone && walkable({ x, y }))
+                a.tile(x, y, () => a.poly('#53dfd577', [0, -16, 32, 0, 0, 16, -32, 0], '#087977', 1.5))
+        if (sun)
+          for (const [x, y, w] of [
+            [5, 13, 245],
+            [2, 9, 320],
+            [19, 13, 64],
+            [22, 12, 64],
+            [16, 6, 40],
+          ]) {
+            a.tile(x, y, () => a.poly('#9c48253b', [-18, 0, w, w / 2, w + 95, w / 2 + 12, 72, 12]))
+          }
+        const furniture = (area: 'bar' | 'house') => {
+          for (const p of s.pieces)
+            if (p.placement && p !== selected && definition(p.type)?.zone === area) {
+              const { x, y, rotated } = p.placement,
+                d = definition(p.type)!
+              a.tile(
+                x + ((rotated ? d.height : d.width) - 1) / 2,
+                y + ((rotated ? d.width : d.height) - 1) / 2,
+                () => a.furniture(p.type, rotated),
+              )
+            }
+        }
+        furniture('house')
+        const move = (id: string, q: Point) => {
+          const target = iso(q.x, q.y),
+            p = this.motion.get(id) ?? { ...target, dir: 'down' }
+          const dx = target.x - p.x,
+            dy = target.y - p.y,
+            len = Math.hypot(dx, dy)
+          if (len > 75) Object.assign(p, target)
+          else if (len > 0.4) {
+            p.dir = dx < 0 ? (dy < 0 ? 'up' : 'left') : dy < 0 ? 'right' : 'down'
+            const f = Math.min(1, (dt * 145) / len)
+            p.x += dx * f
+            p.y += dy * f
+          }
+          this.motion.set(id, p)
+          return { p, step: len > 1 ? Math.sin(t * 17) : 0 }
+        }
+        for (const pet of s.pets) {
+          const { p, step } = move(pet.id, pet.position)
+          a.at(p.x, p.y + step * 2, () =>
+            dogArt(
+              a,
+              chihuahuas.find((d) => d.id === pet.id)!,
+            ),
+          )
+          if (inside || !isInsideHouse(pet.position.x, pet.position.y))
+            this.hits.push({
+              p,
+              h: 44,
+              action: () => {
+                if (state().interact(pet.id, 'pet'))
+                  this.hearts.push({ p: { ...p }, start: performance.now() / 1000 })
+              },
+            })
+        }
+        a.at(0, (this.fade - 1) * 28, () => {
+          c.globalAlpha = this.fade
+          c.drawImage(this.roof.c.canvas, -300, -150, 700, 550)
+        })
+        c.save()
+        c.globalAlpha = zone === 'bar' ? 0.19 : 1
+        c.drawImage(this.truck.c.canvas, -450, 0, 600, 425)
+        c.restore()
+        furniture('bar')
+        if (l !== 'day') {
+          c.fillStyle = night ? '#11275e77' : '#ff7b2538'
+          c.fillRect(-3000, -3000, 6000, 6000)
+          a.lights(true)
+          for (const [x, y] of [
+            [5, 13],
+            [9, 12],
+            [3, 9.5],
+            [9.6, 9.5],
+            [11.5, 4],
+            [11.5, 7],
+          ])
+            a.tile(x, y, () => a.glow(0, -55, 77))
+        }
+        s.orders
+          .filter((o) => o.status !== 'completed')
+          .forEach((o, i) => {
+            const p = iso([12.6, 14.6, 16.6, 18.6][i], 15.6),
+              m = menus.find((m) => m.id === o.menuId)!
+            a.at(p.x, p.y, () => {
+              person(a, ['#ee6552', '#80af50', '#ae83cf', '#4b95c7'][i], 'down', 0, +sun)
+              a.rect(-21, -112, 42, 40, 12, cream, ink)
+              if (m.category === 'drink') {
+                a.poly(m.iconColor, [-9, -103, 9, -103, 6, -87, -6, -87], ink, 1.6)
+                a.line(ink, 1.8, 1, -96, 5, -108, 10, -108)
+                a.oval(-7, -102, 5, 5, '#ffcf45', wood, 1)
+              } else {
+                a.rect(-11, -103, 22, 16, 7, '#ffb450', ink, 1.6)
+                a.line(ink, 4, -11, -94, 11, -94)
+                a.line('#7fae36', 2, -11, -97, 11, -97)
+              }
+              a.rect(-15, -82, 30, 5, 2, '#e9cfad')
+              a.rect(
+                -15,
+                -82,
+                30 * (o.status === 'preparing' ? 1 - o.remaining / m.prepSeconds : 1),
+                5,
+                2,
+                o.status === 'ready' ? '#1ea47b' : '#f2995d',
+              )
+            })
+            this.hits.push({ p, h: 115, action: () => advance(o) })
+          })
+        for (const id of ['GiLi', 'Piggy'] as const) {
+          const { p, step } = move(id, s.players[id].position)
+          if (!inside && isInsideHouse(s.players[id].position.x, s.players[id].position.y)) continue
+          a.at(
+            p.x,
+            p.y,
+            () => {
+              person(a, id, p.dir, step, sun ? 3 : 0)
+              const active = s.active === id,
+                w = active ? 58 : 118
+              a.at(
+                active ? 0 : 38 / z,
+                id === 'Piggy' ? -93 : -100,
+                () => {
+                  a.rect(-w / 2, -11, w, 22, 11, active ? '#593825' : cream, active ? cream : ink, 1.4)
+                  a.text(active ? id : id + ' 夥伴預覽', 0, 1, 14, active ? cream : ink)
+                },
+                Math.max(1, 0.8 / z),
+              )
+            },
+            1.12,
+          )
+        }
+        if (selection?.target && selected) {
+          const { target, rotated, reason } = selection
+          const cells = footprint({ ...selected, placement: { ...target, rotated } })
+          const last = cells.at(-1)!
+          a.tile((target.x + last.x) / 2, (target.y + last.y) / 2, () => {
+            c.globalAlpha = 0.7
+            a.furniture(selected.type, rotated)
+          })
+          for (const p of cells)
+            a.tile(p.x, p.y, () =>
+              a.poly(
+                reason ? '#ff383848' : '#0bffc248',
+                [0, -16, 32, 0, 0, 16, -32, 0],
+                reason ? '#cc1e26' : '#00825f',
+                4,
+              ),
+            )
+          if (reason)
+            a.tile(target.x, target.y, () => {
+              a.oval(0, -20, 13, 13, cream, '#cc1e26', 4)
+              a.line('#cc1e26', 4, -9, -29, 9, -11)
+            })
+        }
+        this.hearts = this.hearts.filter((h) => t - h.start < 1)
+        for (const h of this.hearts)
+          for (let k = -1; k < 2; k++)
+            a.at(h.p.x + k * 15, h.p.y - 48 - (t - h.start) * 55 + 9 * Math.abs(k), () => {
+              c.fillStyle = '#f23964'
+              c.fill(new Path2D('M0 7 Q-14 -4 -6 -8 Q-2 -10 0 -5 Q3 -10 7 -8 Q13 -3 0 7'))
+            })
+      },
+      z * r,
+    )
+    if (this.app) {
+      this.sprites.forEach((sp, i) => {
+        if (i === 1) {
+          sp.position.set(ox - 750 * z, oy - 250 * z)
+          sp.scale.set(z / 1.5)
+        } else sp.scale.set(1 / r)
+        if (i !== 1 || changed) sp.texture.source.update()
+      })
+      this.app.render()
+    } else {
+      const out = this.canvas.getContext('2d')!
+      out.drawImage(b.c.canvas, 0, 0)
+      out.drawImage(this.base.c.canvas, (ox - 750 * z) * r, (oy - 250 * z) * r, 1800 * z * r, 1200 * z * r)
+      out.drawImage(c.canvas, 0, 0)
+    }
+  }
+}

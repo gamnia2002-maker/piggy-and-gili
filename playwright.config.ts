@@ -1,15 +1,15 @@
 import { defineConfig } from '@playwright/test'
 
-const baseURL = 'http://127.0.0.1:4173/piggy-and-gili/'
+const baseURL = 'http://127.0.0.1:4197/piggy-and-gili/'
 
 export default defineConfig({
   testDir: './tests/e2e',
   timeout: 60000,
   use: { baseURL },
   webServer: {
-    command: 'npm run preview -- --host 127.0.0.1 --port 4173 --strictPort',
+    command: 'npm run preview -- --host 127.0.0.1 --port 4197 --strictPort',
     url: baseURL,
-    reuseExistingServer: true,
+    reuseExistingServer: false,
   },
   projects: [
     { name: 'desktop-1440', use: { browserName: 'chromium', viewport: { width: 1440, height: 900 } } },
