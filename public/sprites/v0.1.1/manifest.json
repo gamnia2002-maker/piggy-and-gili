@@ -48,6 +48,30 @@
     "height": 256
   },
   {
+    "key": "gili/gili-east",
+    "path": "/sprites/v0.1.1/gili/gili-east.png",
+    "width": 256,
+    "height": 320
+  },
+  {
+    "key": "gili/gili-north",
+    "path": "/sprites/v0.1.1/gili/gili-north.png",
+    "width": 256,
+    "height": 320
+  },
+  {
+    "key": "gili/gili-south",
+    "path": "/sprites/v0.1.1/gili/gili-south.png",
+    "width": 256,
+    "height": 320
+  },
+  {
+    "key": "gili/gili-west",
+    "path": "/sprites/v0.1.1/gili/gili-west.png",
+    "width": 256,
+    "height": 320
+  },
+  {
     "key": "piggy/piggy-east",
     "path": "/sprites/v0.1.1/piggy/piggy-east.png",
     "width": 256,

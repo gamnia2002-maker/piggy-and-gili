@@ -8,7 +8,7 @@ import { advance } from '../ui/order'
 import { cell, iso } from './isoMath'
 import { Art, cream, ink, noise, wood } from './art'
 import { dogArt, person } from './characters'
-import { getBerrySprite, getPiggySprite, preloadV011Sprites, type Facing } from './sprites'
+import { getBerrySprite, getGiliSprite, getPiggySprite, preloadV011Sprites, type Facing } from './sprites'
 
 const legacyFacing = { south: 'down', north: 'up', west: 'left', east: 'right' } as const
 const state = useGameStore.getState
@@ -388,18 +388,18 @@ export class SeasideWorldRenderer {
         for (const id of ['GiLi', 'Piggy'] as const) {
           const { p, step } = move(id, s.players[id].position)
           if (!inside && isInsideHouse(s.players[id].position.x, s.players[id].position.y)) continue
-          const piggy = id === 'Piggy' ? getPiggySprite(p.dir) : null
-          if (piggy) {
+          const playerSprite = id === 'Piggy' ? getPiggySprite(p.dir) : getGiliSprite(p.dir)
+          if (playerSprite) {
             const height = 86 * (step ? 1 : 1 + Math.sin(t * 2.4) * 0.009)
             a.at(p.x, p.y - Math.abs(step) * 3.5, () =>
-              c.drawImage(piggy, -34.4, -(height * 292) / 320, 68.8, height),
+              c.drawImage(playerSprite, -34.4, -(height * 292) / 320, 68.8, height),
             )
           }
           a.at(
             p.x,
             p.y,
             () => {
-              if (!piggy) person(a, id, legacyFacing[p.dir], step, sun ? 3 : 0)
+              if (!playerSprite) person(a, id, legacyFacing[p.dir], step, sun ? 3 : 0)
               const active = s.active === id,
                 w = active ? 58 : 118
               a.at(

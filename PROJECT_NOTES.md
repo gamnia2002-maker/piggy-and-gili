@@ -50,3 +50,10 @@
   ・本關卡僅製作男主角 **Piggy（粉色小豬頭帽）** 四方向站姿，以及代表吉娃娃 **草莓 Berry** 四方向造型與自動生成純黑剪影，並整合進 `SeasideWorldRenderer`。
   ・工具與額度：使用 Codex CLI（`gpt-6.3-astra`，`medium`），階段 A＋B 檢查點 30,000 non-cached tokens（硬上限 40,000），Claude Code 0%。
   ・交付審圖截圖存於 `artifacts/v0.1.1-stage-b/`（嚴禁錄影），待 Gary 確認畫風與細節後才進入階段 C 全面量產 GiLi、走路循環、NPC 與其餘 19 隻吉娃娃。
+
+・階段 B2 審圖關卡（去貓化正統吉娃娃重修＋女主角 GiLi 四方向站姿）：
+  ・依 Gary 審圖回饋與正統吉娃娃參考圖，全面重修代表吉娃娃 **草莓 Berry** 四方向分層 SVG 與純黑剪影（圓潤蘋果頭、明顯額段、45 度外張超大蝙蝠耳、立體向前突出小狗吻部與黑鼻頭、暖奶油配杏金毛色、頭頂草莓小帽不遮耳型，徹底去貓化）。
+  ・同步完成女主角 **GiLi（奶茶色吉娃娃帽）** 四方向精緻站姿（2.7 頭身微縮繪本風、外張吉娃娃耳帽配可愛小吻部、栗棕及肩長髮於背面止於腰上不遮圍裙大蝴蝶結、正面小吉娃娃與爪印刺繡、帽後爪印刺繡），並整合進 `sprites.ts` 與 `SeasideWorldRenderer.ts`。
+  ・自動化驗收全數通過：`npm run bake:sprites`（12 SVG 轉 16 PNG）、`npm run typecheck`（0 錯誤）、`npm run build`（通過）、Vitest 70／70 通過、Playwright 桌機與 iPhone 三尺寸 3／3 通過（0 錯誤、0 水平溢位）、`npm run check:text`（0 簡體字、0 破折號）。
+  ・Codex（`gpt-6.3-astra medium`，Claude Code 0%）額度紀錄：階段 B2 實耗 46,966 non-cached tokens（input 332,230、cached 297,955、output 12,691）；v0.1.1 累計 89,513 non-cached tokens（階段 B 42,547＋階段 B2 46,966，距 180,000 硬停損尚餘 90,487）。
+  ・本地審圖靜態截圖（無錄影）：存於 `artifacts/v0.1.1-stage-b2/`（共 4 張 PNG）。
