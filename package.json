@@ -10,7 +10,9 @@
     "typecheck": "tsc --noEmit && tsc -p tsconfig.engine.json",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "check:text": "node scripts/check-text.mjs"
+    "check:text": "node scripts/check-text.mjs",
+    "generate:art": "node scripts/generate-v011-art.mjs",
+    "bake:sprites": "node scripts/bake-sprites.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.96.0",
@@ -21,6 +23,7 @@
   },
   "devDependencies": {
     "@playwright/test": "1.66.1",
+    "@resvg/resvg-js": "^2.6.2",
     "@types/node": "24.19.5",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",

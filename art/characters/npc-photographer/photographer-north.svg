@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="320" viewBox="0 0 256 320">
+<defs><radialGradient id="skin" cx="29%" cy="19%" r="85%"><stop stop-color="#fad8be"/><stop offset=".55" stop-color="#F8C59F"/><stop offset="1" stop-color="#cea484"/></radialGradient>
+<radialGradient id="hair" cx="29%" cy="19%" r="85%"><stop stop-color="#897879"/><stop offset=".55" stop-color="#51383A"/><stop offset="1" stop-color="#432e30"/></radialGradient>
+<radialGradient id="cloth" cx="29%" cy="19%" r="85%"><stop stop-color="#ffda9f"/><stop offset=".55" stop-color="#FFC972"/><stop offset="1" stop-color="#d4a75f"/></radialGradient>
+<radialGradient id="pants" cx="29%" cy="19%" r="85%"><stop stop-color="#94b8ba"/><stop offset=".55" stop-color="#619799"/><stop offset="1" stop-color="#517d7f"/></radialGradient>
+</defs>
+<g stroke="#65483E" stroke-linejoin="round" stroke-linecap="round">
+<g transform="translate(128 0) scale(1 1)"><g transform="translate(-23 0) scale(1 1)"><path d="M-15 223H15L13 279H-13Z" fill="url(#skin)" stroke="#65483E" stroke-width="3.5"/>
+<path d="M-16 269Q0 264 16 269Q28 293 8 293H-8Q-28 293 -16 269Z" fill="#B5724E" stroke="#65483E" stroke-width="3.5"/>
+<path d="M-17 285Q0 290 17 285" fill="none" stroke="#FFF9EA" stroke-width="3"/>
+</g>
+<g transform="translate(23 0) scale(1 1)"><path d="M-15 223H15L13 279H-13Z" fill="url(#skin)" stroke="#65483E" stroke-width="3.5"/>
+<path d="M-16 269Q0 264 16 269Q28 293 8 293H-8Q-28 293 -16 269Z" fill="#B5724E" stroke="#65483E" stroke-width="3.5"/>
+<path d="M-17 285Q0 290 17 285" fill="none" stroke="#FFF9EA" stroke-width="3"/>
+</g>
+<g transform="translate(-48 0) scale(1 1)"><path d="M-14 168Q-23 225 -5 225Q15 228 13 175Q13 142 -1 148Q-14 151 -14 168Z" fill="url(#skin)" stroke="#65483E" stroke-width="3.5"/>
+<path d="M-17 179Q-18 148 0 148Q19 148 17 181Z" fill="url(#cloth)" stroke="#65483E" stroke-width="3.5"/>
+<path d="M-13 174L12 176" fill="none" stroke="#FFF9EA" stroke-width="2"/>
+</g>
+<g transform="translate(48 0) scale(1 1)"><path d="M-14 168Q-23 225 -5 225Q15 228 13 175Q13 142 -1 148Q-14 151 -14 168Z" fill="url(#skin)" stroke="#65483E" stroke-width="3.5"/>
+<path d="M-17 179Q-18 148 0 148Q19 148 17 181Z" fill="url(#cloth)" stroke="#65483E" stroke-width="3.5"/>
+<path d="M-13 174L12 176" fill="none" stroke="#FFF9EA" stroke-width="2"/>
+</g>
+<g transform="translate(0 0) scale(1 1)"><path d="M-40 200H40L45 245L5 248L0 233L-5 248L-45 245Z" fill="url(#pants)" stroke="#65483E" stroke-width="3.5"/>
+<path d="M-27 137Q-46 142 -43 210Q0 223 43 210Q46 142 27 137Z" fill="url(#cloth)" stroke="#65483E" stroke-width="3.5"/>
+</g>
+<ellipse cx="-57" cy="110" rx="12" ry="14" fill="url(#skin)" stroke-width="3"/>
+<ellipse cx="57" cy="110" rx="12" ry="14" fill="url(#skin)" stroke-width="3"/>
+<path d="M-58 80C-65 127 -45 146 0 146S65 127 58 80Z" fill="url(#skin)" stroke="#65483E" stroke-width="3.5"/>
+<path d="M-60 108Q-72 32 0 36Q72 32 60 108L46 132L33 128Q0 145 -33 128L-46 132Z" fill="url(#hair)" stroke="#65483E" stroke-width="3.5"/>
+<path d="M-55 67Q-51 23 -29 25Q0 19 31 26Q52 28 55 67Z" fill="#7ABABA" stroke="#65483E" stroke-width="3.5"/>
+<path d="M-52 49Q0 42 52 49L56 65H-56Z" fill="#427B85" stroke="#65483E" stroke-width="3.5"/>
+<path d="M-54 55Q0 45 54 55L72 79Q0 69 -72 79Z" fill="#7ABABA" stroke="#65483E" stroke-width="3.5"/>
+<path d="M-58 70Q0 61 58 70" fill="none" stroke="#FFF9EA" stroke-width="2"/>
+</g>
+</g></svg>

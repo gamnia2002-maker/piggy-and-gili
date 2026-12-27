@@ -1,36 +1,16 @@
-import { dogShapes, type Dog } from '../renderer/characters'
+import { chihuahuaSpriteUrl } from '../renderer/sprites'
+import type { Dog } from '../renderer/characters'
+
 export function Portrait({ dog, owned }: { dog: Dog; owned: boolean }) {
   return (
-    <svg aria-hidden="true" viewBox="0 0 100 100" strokeLinejoin="round">
-      {dogShapes(dog).map(
-        ([p, color], i) =>
-          p && (
-            <path
-              key={i}
-              d={p}
-              fill={owned ? color : '#111827'}
-              stroke={owned ? '#583829' : '#111827'}
-              strokeWidth="2"
-            />
-          ),
-      )}
-      {owned && (
-        <g fill="#382525">
-          {[34, 66].map((x) => (
-            <g key={x}>
-              <ellipse cx={x} cy="44" rx="6" ry="7" />
-              <circle cx={x - 2} cy="42" r="2" fill="white" />
-              <ellipse cx={x} cy="54" rx="5" ry="2" fill="#ff9991" />
-            </g>
-          ))}
-          <ellipse cx="50" cy="54" rx="5" ry="3" />
-          <path d="M44 60Q50 72 56 60Z" fill="#f97575" />
-          <circle cx="50" cy="74" r="5" fill="#ffcc59" />
-        </g>
-      )}
-    </svg>
+    <img
+      alt=""
+      src={chihuahuaSpriteUrl(dog.id, 'south', !owned)}
+      style={{ objectFit: 'contain' }}
+    />
   )
 }
+
 export function Badge({ pig }: { pig: boolean }) {
   const color = pig ? '#ff9cb0' : '#de9b61'
   return (

@@ -40,3 +40,29 @@
   ・自動化驗收全數通過：`npm run typecheck`（0 錯誤，含 `tsconfig.engine.json`）、`npm run build`（通過）、Vitest 70／70 通過、Playwright 桌機（1440×900）與 iPhone（390×844、375×667）3／3 通過（0 pageerrors、0 console errors、0 水平溢位）、`npm run check:text`（0 簡體字、0 破折號）。
   ・Codex（`gpt-6.3-astra medium`）實耗：第一輪 74,396 non-cached tokens，第二輪 116,422 non-cached tokens，總計 190,818 non-cached tokens（第二輪單輪收尾略超 180,000 硬停損 10,818 tokens，完成後立即停止所有 Codex 呼叫）；Claude Code 0%。
   ・本地靜態截圖（無錄影）：存於 `/workspace/piggy-and-gili/artifacts/v0.1/`（共 8 張 PNG）。
+
+## v0.1.1 人物精品化與四方向生命力升級規格
+・分支策略：由 `feat/v0.1-mvp` 切出 `feat/v0.1.1-character-art` 分支開發，未經 Gary 核准嚴禁合併至 `main` 或推動正式版。
+・美術定位：由幾何粗黑線人物全面升級為日系微縮繪本精品風，採用 2.6 至 2.8 頭身比例、暖深棕主描邊（`#65483E`）與次柔棕描邊（`#967568`），固定左上方暖主光源與接觸陰影；純黑色僅保留給未解鎖吉娃娃剪影圖鑑。
+・技術管線：以分層 SVG（`art/characters/**/*.svg`，人物 256×320、吉娃娃 256×256）為原始美術檔，透過 `@resvg/resvg-js`（`npm run bake:sprites`）於建置期預烘焙為高解析透明 PNG（`public/sprites/v0.1.1/`），並直接由吉娃娃透明貼圖的 Alpha 外型自動產出純黑剪影（`*-silhouette.png`）。
+・四方向繪製鐵律：`south`（正面朝下）、`north`（背面朝上）、`west`（朝左）、`east`（朝右）皆獨立重繪，禁止以單純鏡射敷衍左右方向，背面必須呈現帽子後腦勺與圍裙腰部綁帶蝴蝶結。
+・階段 B 審圖關卡（先行驗證）：
+  ・本關卡僅製作男主角 **Piggy（粉色小豬頭帽）** 四方向站姿，以及代表吉娃娃 **草莓 Berry** 四方向造型與自動生成純黑剪影，並整合進 `SeasideWorldRenderer`。
+  ・工具與額度：使用 Codex CLI（`gpt-6.3-astra`，`medium`），階段 A＋B 檢查點 30,000 non-cached tokens（硬上限 40,000），Claude Code 0%。
+  ・交付審圖截圖存於 `artifacts/v0.1.1-stage-b/`（嚴禁錄影），待 Gary 確認畫風與細節後才進入階段 C 全面量產 GiLi、走路循環、NPC 與其餘 19 隻吉娃娃。
+
+・階段 B2 審圖關卡（去貓化正統吉娃娃重修＋女主角 GiLi 四方向站姿）：
+  ・依 Gary 審圖回饋與正統吉娃娃參考圖，全面重修代表吉娃娃 **草莓 Berry** 四方向分層 SVG 與純黑剪影（圓潤蘋果頭、明顯額段、45 度外張超大蝙蝠耳、立體向前突出小狗吻部與黑鼻頭、暖奶油配杏金毛色、頭頂草莓小帽不遮耳型，徹底去貓化）。
+  ・同步完成女主角 **GiLi（奶茶色吉娃娃帽）** 四方向精緻站姿（2.7 頭身微縮繪本風、外張吉娃娃耳帽配可愛小吻部、栗棕及肩長髮於背面止於腰上不遮圍裙大蝴蝶結、正面小吉娃娃與爪印刺繡、帽後爪印刺繡），並整合進 `sprites.ts` 與 `SeasideWorldRenderer.ts`。
+  ・自動化驗收全數通過：`npm run bake:sprites`（12 SVG 轉 16 PNG）、`npm run typecheck`（0 錯誤）、`npm run build`（通過）、Vitest 70／70 通過、Playwright 桌機與 iPhone 三尺寸 3／3 通過（0 錯誤、0 水平溢位）、`npm run check:text`（0 簡體字、0 破折號）。
+  ・Codex（`gpt-6.3-astra medium`，Claude Code 0%）額度紀錄：階段 B2 實耗 46,966 non-cached tokens（input 332,230、cached 297,955、output 12,691）；v0.1.1 累計 89,513 non-cached tokens（階段 B 42,547＋階段 B2 46,966，距 180,000 硬停損尚餘 90,487）。
+  ・本地審圖靜態截圖（無錄影）：存於 `artifacts/v0.1.1-stage-b2/`（共 4 張 PNG）。
+
+・2026-12-27（階段 C 全量收尾完成並開立 PR #2，待 Gary 核准）：
+  ・模組化美術生成與預烘焙管線（`scripts/generate-v011-art.mjs`、`scripts/bake-sprites.mjs`）：保留已過關的 Piggy、GiLi 與草莓 Berry 12 份原始基準 SVG 完整不動，新增 124 份分層 SVG 並透過 `@resvg/resvg-js` 預烘焙為 216 張 PNG（總檔案大小約 4.15 MB／磁碟佔用 4.5 MB，含 80 張像素級精準 Alpha 自動純黑剪影），兼顧 iPhone Safari Retina 清晰度與輕量載入。
+  ・20 隻正統吉娃娃全套四方向＋自動剪影：依已過關草莓 Berry 蘋果頭＋45 度外張超大蝙蝠耳＋立體突出狗吻部基準，完成全 20 隻特色吉娃娃（普通 8 隻、稀有 6 隻、史詩 4 隻、傳說 2 隻，含蓬鬆毛體型與全套專屬帽飾配件）四方向貼圖與純黑剪影，並全面接入場景漫步與圖鑑 `Portrait` 元件（修正圖鑑圖片等比縮放 CSS 避免點擊遮擋）。
+  ・6 套新版海邊顧客 NPC（`stroller` 海邊散步客、`surfer` 衝浪客、`vacationer` 度假旅人、`photographer` 攝影師、`captain` 老船長、`fan` 吉娃娃愛好者）：採與雙主角統一的 2.7 頭身繪本微縮風、暖深棕描邊 `#65483E` 與四方向獨立重繪，全面替換場景內舊版粗黑線幾何 NPC。
+  ・雙主角四方向走路循環＋錯開眨眼：為 Piggy 與 GiLi 補齊每方向 `idle`／`walk1`／`walk2`／`blink` 關鍵幀，移動時依方向播放 4 幀走路循環（含雙腿透視縮短、擺手與微起伏），停止後維持最後朝向並播放錯開週期的待機呼吸與眨眼。
+  ・自動化驗收全數通過：`npm run generate:art`、`npm run bake:sprites`（216 張 PNG）、`npm run typecheck`（0 錯誤，含純引擎無 DOM 隔離）、`npm run build`（通過）、Vitest **75／75 通過**（新增 `tests/unit/sprites.test.ts` 鎖定全量貼圖 manifest 完整性）、Playwright 桌機（1440×900）與 iPhone（390×844、375×667）**3／3 通過**（0 console errors、0 pageerrors、0 水平溢位）、`npm run check:text`（28 檔掃描，0 簡體字、0 破折號）。
+  ・Codex（`gpt-6.3-astra medium`，Claude Code 0%）額度紀錄：階段 C 單輪實耗 **93,986 non-cached tokens**（input 1,588,944、cached 1,510,521、output 15,563）；v0.1.1 全程累計 **183,499 non-cached tokens**（階段 B 42,547＋階段 B2 46,966＋階段 C 93,986，單輪收尾略超 180,000 硬停損 3,499 tokens，取得結果後已立即停止所有 Codex 呼叫，後續僅手動修正圖鑑 CSS 與產出驗收截圖）。
+  ・本地高清晰驗收截圖（無錄影）：存於 `/workspace/piggy-and-gili/artifacts/v0.1.1-final/`（共 6 張 PNG）。

@@ -7,7 +7,7 @@ export default defineConfig({
   timeout: 60000,
   use: { baseURL },
   webServer: {
-    command: 'npm run preview -- --host 127.0.0.1 --port 4197 --strictPort',
+    command: 'npm run preview -- --host 127.0.0.1 --port 4197 --strictPort --bypass-lock',
     url: baseURL,
     reuseExistingServer: false,
   },

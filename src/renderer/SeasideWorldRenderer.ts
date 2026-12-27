@@ -1,5 +1,4 @@
 import { Application, Sprite, Texture } from 'pixi.js'
-import { chihuahuas } from '../data/chihuahuas'
 import { menus } from '../data/menus'
 import { isInsideHouse, walkable, zoneAt, type Point } from '../data/mapLayout'
 import { definition, footprint } from '../engine/layout'
@@ -7,7 +6,22 @@ import { useGameStore } from '../state/useGameStore'
 import { advance } from '../ui/order'
 import { cell, iso } from './isoMath'
 import { Art, cream, ink, noise, wood } from './art'
-import { dogArt, person } from './characters'
+import {
+  getChihuahuaSprite,
+  getGiliSprite,
+  getNpcSprite,
+  getPiggySprite,
+  npcIds,
+  preloadV011Sprites,
+  type Facing,
+} from './sprites'
+
+const walkCycle = ['idle', 'walk1', 'idle', 'walk2'] as const
+function customerFor(orderId: string) {
+  let hash = 0
+  for (const char of orderId) hash = (Math.imul(hash, 31) + char.charCodeAt(0)) >>> 0
+  return npcIds[hash % npcIds.length]
+}
 
 const state = useGameStore.getState
 function layer(w: number, h: number) {
@@ -36,13 +50,14 @@ export class SeasideWorldRenderer {
   private fade = 1
   private lighting = ''
   private hits: { p: Point; action: () => void; h: number }[] = []
-  private motion = new Map<string, Point & { dir: string }>()
+  private motion = new Map<string, Point & { dir: Facing }>()
   private hearts: { p: Point; start: number }[] = []
   private stopped = false
   private frame = 0
   private last = 0
   private focus = 'all'
   async mount(host: HTMLElement) {
+    preloadV011Sprites()
     const app = new Application()
     try {
       if (!window.WebGLRenderingContext) throw Error()
@@ -289,28 +304,34 @@ export class SeasideWorldRenderer {
         furniture('house')
         const move = (id: string, q: Point) => {
           const target = iso(q.x, q.y),
-            p = this.motion.get(id) ?? { ...target, dir: 'down' }
+            p = this.motion.get(id) ?? { ...target, dir: 'south' as Facing }
           const dx = target.x - p.x,
             dy = target.y - p.y,
             len = Math.hypot(dx, dy)
+          if (len > 0.4) {
+            if (Math.abs(dx) < 0.5) p.dir = dy < 0 ? 'north' : 'south'
+            else if (dx < 0 && dy < 0) p.dir = 'north'
+            else if (dx > 0 && dy > 0) p.dir = 'south'
+            else p.dir = dx < 0 ? 'west' : 'east'
+          }
           if (len > 75) Object.assign(p, target)
           else if (len > 0.4) {
-            p.dir = dx < 0 ? (dy < 0 ? 'up' : 'left') : dy < 0 ? 'right' : 'down'
             const f = Math.min(1, (dt * 145) / len)
             p.x += dx * f
             p.y += dy * f
           }
           this.motion.set(id, p)
-          return { p, step: len > 1 ? Math.sin(t * 17) : 0 }
+          return { p, moving: len > 0.4 }
         }
         for (const pet of s.pets) {
-          const { p, step } = move(pet.id, pet.position)
-          a.at(p.x, p.y + step * 2, () =>
-            dogArt(
-              a,
-              chihuahuas.find((d) => d.id === pet.id)!,
-            ),
-          )
+          const { p, moving } = move(pet.id, pet.position)
+          const dog = getChihuahuaSprite(pet.id, p.dir)
+          const bounce = moving ? Math.abs(Math.sin(t * 17)) * 2 : 0
+          if (dog) {
+            a.at(p.x, p.y - bounce, () =>
+              c.drawImage(dog, -25, -(50 * 226) / 256, 50, 50),
+            )
+          }
           if (inside || !isInsideHouse(pet.position.x, pet.position.y))
             this.hits.push({
               p,
@@ -350,7 +371,12 @@ export class SeasideWorldRenderer {
             const p = iso([12.6, 14.6, 16.6, 18.6][i], 15.6),
               m = menus.find((m) => m.id === o.menuId)!
             a.at(p.x, p.y, () => {
-              person(a, ['#ee6552', '#80af50', '#ae83cf', '#4b95c7'][i], 'down', 0, +sun)
+              const customer = getNpcSprite(customerFor(o.id), 'south')
+              if (customer) {
+                const height = 79 + Math.sin(t * 2.2 + i) * 0.85
+                a.oval(0, 1, 13, 3.4, '#65483e33')
+                c.drawImage(customer, -31.6, -(height * 293) / 320, 63.2, height)
+              }
               a.rect(-21, -112, 42, 40, 12, cream, ink)
               if (m.category === 'drink') {
                 a.poly(m.iconColor, [-9, -103, 9, -103, 6, -87, -6, -87], ink, 1.6)
@@ -374,13 +400,23 @@ export class SeasideWorldRenderer {
             this.hits.push({ p, h: 115, action: () => advance(o) })
           })
         for (const id of ['GiLi', 'Piggy'] as const) {
-          const { p, step } = move(id, s.players[id].position)
+          const { p, moving } = move(id, s.players[id].position)
           if (!inside && isInsideHouse(s.players[id].position.x, s.players[id].position.y)) continue
+          const piggy = id === 'Piggy'
+          const blink = (t + (piggy ? 0 : 1.7)) % (piggy ? 4.1 : 5.3) < 0.15
+          const pose = moving ? walkCycle[Math.floor(t * 9) % 4] : blink ? 'blink' : 'idle'
+          const sprite = piggy ? getPiggySprite : getGiliSprite
+          const playerSprite = sprite(p.dir, pose) ?? sprite(p.dir)
+          if (playerSprite) {
+            const height = 86 * (moving ? 1 : 1 + Math.sin(t * 2.4) * 0.009)
+            a.at(p.x, p.y, () =>
+              c.drawImage(playerSprite, -34.4, -(height * 292) / 320, 68.8, height),
+            )
+          }
           a.at(
             p.x,
             p.y,
             () => {
-              person(a, id, p.dir, step, sun ? 3 : 0)
               const active = s.active === id,
                 w = active ? 58 : 118
               a.at(
