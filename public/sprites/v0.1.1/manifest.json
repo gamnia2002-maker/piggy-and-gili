@@ -1,5 +1,101 @@
 [
   {
+    "key": "chihuahua-astro/astro-east",
+    "path": "/sprites/v0.1.1/chihuahua-astro/astro-east.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-astro/astro-east-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-astro/astro-east-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-astro/astro-north",
+    "path": "/sprites/v0.1.1/chihuahua-astro/astro-north.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-astro/astro-north-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-astro/astro-north-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-astro/astro-south",
+    "path": "/sprites/v0.1.1/chihuahua-astro/astro-south.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-astro/astro-south-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-astro/astro-south-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-astro/astro-west",
+    "path": "/sprites/v0.1.1/chihuahua-astro/astro-west.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-astro/astro-west-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-astro/astro-west-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-bean/bean-east",
+    "path": "/sprites/v0.1.1/chihuahua-bean/bean-east.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-bean/bean-east-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-bean/bean-east-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-bean/bean-north",
+    "path": "/sprites/v0.1.1/chihuahua-bean/bean-north.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-bean/bean-north-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-bean/bean-north-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-bean/bean-south",
+    "path": "/sprites/v0.1.1/chihuahua-bean/bean-south.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-bean/bean-south-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-bean/bean-south-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-bean/bean-west",
+    "path": "/sprites/v0.1.1/chihuahua-bean/bean-west.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-bean/bean-west-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-bean/bean-west-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
     "key": "chihuahua-berry/berry-east",
     "path": "/sprites/v0.1.1/chihuahua-berry/berry-east.png",
     "width": 256,
@@ -48,8 +144,860 @@
     "height": 256
   },
   {
+    "key": "chihuahua-boba/boba-east",
+    "path": "/sprites/v0.1.1/chihuahua-boba/boba-east.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-boba/boba-east-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-boba/boba-east-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-boba/boba-north",
+    "path": "/sprites/v0.1.1/chihuahua-boba/boba-north.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-boba/boba-north-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-boba/boba-north-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-boba/boba-south",
+    "path": "/sprites/v0.1.1/chihuahua-boba/boba-south.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-boba/boba-south-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-boba/boba-south-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-boba/boba-west",
+    "path": "/sprites/v0.1.1/chihuahua-boba/boba-west.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-boba/boba-west-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-boba/boba-west-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-bumble/bumble-east",
+    "path": "/sprites/v0.1.1/chihuahua-bumble/bumble-east.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-bumble/bumble-east-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-bumble/bumble-east-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-bumble/bumble-north",
+    "path": "/sprites/v0.1.1/chihuahua-bumble/bumble-north.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-bumble/bumble-north-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-bumble/bumble-north-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-bumble/bumble-south",
+    "path": "/sprites/v0.1.1/chihuahua-bumble/bumble-south.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-bumble/bumble-south-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-bumble/bumble-south-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-bumble/bumble-west",
+    "path": "/sprites/v0.1.1/chihuahua-bumble/bumble-west.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-bumble/bumble-west-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-bumble/bumble-west-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-cactus/cactus-east",
+    "path": "/sprites/v0.1.1/chihuahua-cactus/cactus-east.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-cactus/cactus-east-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-cactus/cactus-east-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-cactus/cactus-north",
+    "path": "/sprites/v0.1.1/chihuahua-cactus/cactus-north.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-cactus/cactus-north-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-cactus/cactus-north-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-cactus/cactus-south",
+    "path": "/sprites/v0.1.1/chihuahua-cactus/cactus-south.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-cactus/cactus-south-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-cactus/cactus-south-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-cactus/cactus-west",
+    "path": "/sprites/v0.1.1/chihuahua-cactus/cactus-west.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-cactus/cactus-west-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-cactus/cactus-west-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-captain/captain-east",
+    "path": "/sprites/v0.1.1/chihuahua-captain/captain-east.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-captain/captain-east-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-captain/captain-east-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-captain/captain-north",
+    "path": "/sprites/v0.1.1/chihuahua-captain/captain-north.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-captain/captain-north-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-captain/captain-north-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-captain/captain-south",
+    "path": "/sprites/v0.1.1/chihuahua-captain/captain-south.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-captain/captain-south-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-captain/captain-south-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-captain/captain-west",
+    "path": "/sprites/v0.1.1/chihuahua-captain/captain-west.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-captain/captain-west-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-captain/captain-west-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-caramel/caramel-east",
+    "path": "/sprites/v0.1.1/chihuahua-caramel/caramel-east.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-caramel/caramel-east-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-caramel/caramel-east-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-caramel/caramel-north",
+    "path": "/sprites/v0.1.1/chihuahua-caramel/caramel-north.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-caramel/caramel-north-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-caramel/caramel-north-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-caramel/caramel-south",
+    "path": "/sprites/v0.1.1/chihuahua-caramel/caramel-south.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-caramel/caramel-south-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-caramel/caramel-south-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-caramel/caramel-west",
+    "path": "/sprites/v0.1.1/chihuahua-caramel/caramel-west.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-caramel/caramel-west-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-caramel/caramel-west-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-cocoa/cocoa-east",
+    "path": "/sprites/v0.1.1/chihuahua-cocoa/cocoa-east.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-cocoa/cocoa-east-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-cocoa/cocoa-east-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-cocoa/cocoa-north",
+    "path": "/sprites/v0.1.1/chihuahua-cocoa/cocoa-north.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-cocoa/cocoa-north-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-cocoa/cocoa-north-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-cocoa/cocoa-south",
+    "path": "/sprites/v0.1.1/chihuahua-cocoa/cocoa-south.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-cocoa/cocoa-south-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-cocoa/cocoa-south-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-cocoa/cocoa-west",
+    "path": "/sprites/v0.1.1/chihuahua-cocoa/cocoa-west.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-cocoa/cocoa-west-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-cocoa/cocoa-west-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-dino/dino-east",
+    "path": "/sprites/v0.1.1/chihuahua-dino/dino-east.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-dino/dino-east-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-dino/dino-east-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-dino/dino-north",
+    "path": "/sprites/v0.1.1/chihuahua-dino/dino-north.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-dino/dino-north-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-dino/dino-north-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-dino/dino-south",
+    "path": "/sprites/v0.1.1/chihuahua-dino/dino-south.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-dino/dino-south-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-dino/dino-south-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-dino/dino-west",
+    "path": "/sprites/v0.1.1/chihuahua-dino/dino-west.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-dino/dino-west-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-dino/dino-west-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-latte/latte-east",
+    "path": "/sprites/v0.1.1/chihuahua-latte/latte-east.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-latte/latte-east-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-latte/latte-east-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-latte/latte-north",
+    "path": "/sprites/v0.1.1/chihuahua-latte/latte-north.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-latte/latte-north-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-latte/latte-north-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-latte/latte-south",
+    "path": "/sprites/v0.1.1/chihuahua-latte/latte-south.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-latte/latte-south-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-latte/latte-south-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-latte/latte-west",
+    "path": "/sprites/v0.1.1/chihuahua-latte/latte-west.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-latte/latte-west-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-latte/latte-west-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-luna/luna-east",
+    "path": "/sprites/v0.1.1/chihuahua-luna/luna-east.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-luna/luna-east-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-luna/luna-east-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-luna/luna-north",
+    "path": "/sprites/v0.1.1/chihuahua-luna/luna-north.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-luna/luna-north-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-luna/luna-north-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-luna/luna-south",
+    "path": "/sprites/v0.1.1/chihuahua-luna/luna-south.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-luna/luna-south-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-luna/luna-south-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-luna/luna-west",
+    "path": "/sprites/v0.1.1/chihuahua-luna/luna-west.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-luna/luna-west-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-luna/luna-west-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-mochi/mochi-east",
+    "path": "/sprites/v0.1.1/chihuahua-mochi/mochi-east.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-mochi/mochi-east-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-mochi/mochi-east-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-mochi/mochi-north",
+    "path": "/sprites/v0.1.1/chihuahua-mochi/mochi-north.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-mochi/mochi-north-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-mochi/mochi-north-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-mochi/mochi-south",
+    "path": "/sprites/v0.1.1/chihuahua-mochi/mochi-south.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-mochi/mochi-south-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-mochi/mochi-south-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-mochi/mochi-west",
+    "path": "/sprites/v0.1.1/chihuahua-mochi/mochi-west.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-mochi/mochi-west-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-mochi/mochi-west-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-piglet/piglet-east",
+    "path": "/sprites/v0.1.1/chihuahua-piglet/piglet-east.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-piglet/piglet-east-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-piglet/piglet-east-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-piglet/piglet-north",
+    "path": "/sprites/v0.1.1/chihuahua-piglet/piglet-north.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-piglet/piglet-north-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-piglet/piglet-north-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-piglet/piglet-south",
+    "path": "/sprites/v0.1.1/chihuahua-piglet/piglet-south.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-piglet/piglet-south-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-piglet/piglet-south-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-piglet/piglet-west",
+    "path": "/sprites/v0.1.1/chihuahua-piglet/piglet-west.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-piglet/piglet-west-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-piglet/piglet-west-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-pudding/pudding-east",
+    "path": "/sprites/v0.1.1/chihuahua-pudding/pudding-east.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-pudding/pudding-east-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-pudding/pudding-east-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-pudding/pudding-north",
+    "path": "/sprites/v0.1.1/chihuahua-pudding/pudding-north.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-pudding/pudding-north-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-pudding/pudding-north-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-pudding/pudding-south",
+    "path": "/sprites/v0.1.1/chihuahua-pudding/pudding-south.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-pudding/pudding-south-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-pudding/pudding-south-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-pudding/pudding-west",
+    "path": "/sprites/v0.1.1/chihuahua-pudding/pudding-west.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-pudding/pudding-west-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-pudding/pudding-west-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-sailor/sailor-east",
+    "path": "/sprites/v0.1.1/chihuahua-sailor/sailor-east.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-sailor/sailor-east-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-sailor/sailor-east-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-sailor/sailor-north",
+    "path": "/sprites/v0.1.1/chihuahua-sailor/sailor-north.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-sailor/sailor-north-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-sailor/sailor-north-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-sailor/sailor-south",
+    "path": "/sprites/v0.1.1/chihuahua-sailor/sailor-south.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-sailor/sailor-south-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-sailor/sailor-south-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-sailor/sailor-west",
+    "path": "/sprites/v0.1.1/chihuahua-sailor/sailor-west.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-sailor/sailor-west-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-sailor/sailor-west-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-sesame/sesame-east",
+    "path": "/sprites/v0.1.1/chihuahua-sesame/sesame-east.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-sesame/sesame-east-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-sesame/sesame-east-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-sesame/sesame-north",
+    "path": "/sprites/v0.1.1/chihuahua-sesame/sesame-north.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-sesame/sesame-north-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-sesame/sesame-north-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-sesame/sesame-south",
+    "path": "/sprites/v0.1.1/chihuahua-sesame/sesame-south.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-sesame/sesame-south-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-sesame/sesame-south-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-sesame/sesame-west",
+    "path": "/sprites/v0.1.1/chihuahua-sesame/sesame-west.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-sesame/sesame-west-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-sesame/sesame-west-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-snowball/snowball-east",
+    "path": "/sprites/v0.1.1/chihuahua-snowball/snowball-east.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-snowball/snowball-east-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-snowball/snowball-east-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-snowball/snowball-north",
+    "path": "/sprites/v0.1.1/chihuahua-snowball/snowball-north.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-snowball/snowball-north-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-snowball/snowball-north-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-snowball/snowball-south",
+    "path": "/sprites/v0.1.1/chihuahua-snowball/snowball-south.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-snowball/snowball-south-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-snowball/snowball-south-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-snowball/snowball-west",
+    "path": "/sprites/v0.1.1/chihuahua-snowball/snowball-west.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-snowball/snowball-west-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-snowball/snowball-west-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-sol/sol-east",
+    "path": "/sprites/v0.1.1/chihuahua-sol/sol-east.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-sol/sol-east-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-sol/sol-east-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-sol/sol-north",
+    "path": "/sprites/v0.1.1/chihuahua-sol/sol-north.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-sol/sol-north-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-sol/sol-north-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-sol/sol-south",
+    "path": "/sprites/v0.1.1/chihuahua-sol/sol-south.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-sol/sol-south-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-sol/sol-south-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-sol/sol-west",
+    "path": "/sprites/v0.1.1/chihuahua-sol/sol-west.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-sol/sol-west-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-sol/sol-west-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-sunny/sunny-east",
+    "path": "/sprites/v0.1.1/chihuahua-sunny/sunny-east.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-sunny/sunny-east-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-sunny/sunny-east-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-sunny/sunny-north",
+    "path": "/sprites/v0.1.1/chihuahua-sunny/sunny-north.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-sunny/sunny-north-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-sunny/sunny-north-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-sunny/sunny-south",
+    "path": "/sprites/v0.1.1/chihuahua-sunny/sunny-south.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-sunny/sunny-south-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-sunny/sunny-south-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-sunny/sunny-west",
+    "path": "/sprites/v0.1.1/chihuahua-sunny/sunny-west.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "chihuahua-sunny/sunny-west-silhouette",
+    "path": "/sprites/v0.1.1/chihuahua-sunny/sunny-west-silhouette.png",
+    "width": 160,
+    "height": 160
+  },
+  {
+    "key": "gili/gili-east-blink",
+    "path": "/sprites/v0.1.1/gili/gili-east-blink.png",
+    "width": 256,
+    "height": 320
+  },
+  {
+    "key": "gili/gili-east-walk1",
+    "path": "/sprites/v0.1.1/gili/gili-east-walk1.png",
+    "width": 256,
+    "height": 320
+  },
+  {
+    "key": "gili/gili-east-walk2",
+    "path": "/sprites/v0.1.1/gili/gili-east-walk2.png",
+    "width": 256,
+    "height": 320
+  },
+  {
     "key": "gili/gili-east",
     "path": "/sprites/v0.1.1/gili/gili-east.png",
+    "width": 256,
+    "height": 320
+  },
+  {
+    "key": "gili/gili-north-blink",
+    "path": "/sprites/v0.1.1/gili/gili-north-blink.png",
+    "width": 256,
+    "height": 320
+  },
+  {
+    "key": "gili/gili-north-walk1",
+    "path": "/sprites/v0.1.1/gili/gili-north-walk1.png",
+    "width": 256,
+    "height": 320
+  },
+  {
+    "key": "gili/gili-north-walk2",
+    "path": "/sprites/v0.1.1/gili/gili-north-walk2.png",
     "width": 256,
     "height": 320
   },
@@ -60,8 +1008,44 @@
     "height": 320
   },
   {
+    "key": "gili/gili-south-blink",
+    "path": "/sprites/v0.1.1/gili/gili-south-blink.png",
+    "width": 256,
+    "height": 320
+  },
+  {
+    "key": "gili/gili-south-walk1",
+    "path": "/sprites/v0.1.1/gili/gili-south-walk1.png",
+    "width": 256,
+    "height": 320
+  },
+  {
+    "key": "gili/gili-south-walk2",
+    "path": "/sprites/v0.1.1/gili/gili-south-walk2.png",
+    "width": 256,
+    "height": 320
+  },
+  {
     "key": "gili/gili-south",
     "path": "/sprites/v0.1.1/gili/gili-south.png",
+    "width": 256,
+    "height": 320
+  },
+  {
+    "key": "gili/gili-west-blink",
+    "path": "/sprites/v0.1.1/gili/gili-west-blink.png",
+    "width": 256,
+    "height": 320
+  },
+  {
+    "key": "gili/gili-west-walk1",
+    "path": "/sprites/v0.1.1/gili/gili-west-walk1.png",
+    "width": 256,
+    "height": 320
+  },
+  {
+    "key": "gili/gili-west-walk2",
+    "path": "/sprites/v0.1.1/gili/gili-west-walk2.png",
     "width": 256,
     "height": 320
   },
@@ -72,8 +1056,188 @@
     "height": 320
   },
   {
+    "key": "npc-captain/captain-east",
+    "path": "/sprites/v0.1.1/npc-captain/captain-east.png",
+    "width": 160,
+    "height": 200
+  },
+  {
+    "key": "npc-captain/captain-north",
+    "path": "/sprites/v0.1.1/npc-captain/captain-north.png",
+    "width": 160,
+    "height": 200
+  },
+  {
+    "key": "npc-captain/captain-south",
+    "path": "/sprites/v0.1.1/npc-captain/captain-south.png",
+    "width": 160,
+    "height": 200
+  },
+  {
+    "key": "npc-captain/captain-west",
+    "path": "/sprites/v0.1.1/npc-captain/captain-west.png",
+    "width": 160,
+    "height": 200
+  },
+  {
+    "key": "npc-fan/fan-east",
+    "path": "/sprites/v0.1.1/npc-fan/fan-east.png",
+    "width": 160,
+    "height": 200
+  },
+  {
+    "key": "npc-fan/fan-north",
+    "path": "/sprites/v0.1.1/npc-fan/fan-north.png",
+    "width": 160,
+    "height": 200
+  },
+  {
+    "key": "npc-fan/fan-south",
+    "path": "/sprites/v0.1.1/npc-fan/fan-south.png",
+    "width": 160,
+    "height": 200
+  },
+  {
+    "key": "npc-fan/fan-west",
+    "path": "/sprites/v0.1.1/npc-fan/fan-west.png",
+    "width": 160,
+    "height": 200
+  },
+  {
+    "key": "npc-photographer/photographer-east",
+    "path": "/sprites/v0.1.1/npc-photographer/photographer-east.png",
+    "width": 160,
+    "height": 200
+  },
+  {
+    "key": "npc-photographer/photographer-north",
+    "path": "/sprites/v0.1.1/npc-photographer/photographer-north.png",
+    "width": 160,
+    "height": 200
+  },
+  {
+    "key": "npc-photographer/photographer-south",
+    "path": "/sprites/v0.1.1/npc-photographer/photographer-south.png",
+    "width": 160,
+    "height": 200
+  },
+  {
+    "key": "npc-photographer/photographer-west",
+    "path": "/sprites/v0.1.1/npc-photographer/photographer-west.png",
+    "width": 160,
+    "height": 200
+  },
+  {
+    "key": "npc-stroller/stroller-east",
+    "path": "/sprites/v0.1.1/npc-stroller/stroller-east.png",
+    "width": 160,
+    "height": 200
+  },
+  {
+    "key": "npc-stroller/stroller-north",
+    "path": "/sprites/v0.1.1/npc-stroller/stroller-north.png",
+    "width": 160,
+    "height": 200
+  },
+  {
+    "key": "npc-stroller/stroller-south",
+    "path": "/sprites/v0.1.1/npc-stroller/stroller-south.png",
+    "width": 160,
+    "height": 200
+  },
+  {
+    "key": "npc-stroller/stroller-west",
+    "path": "/sprites/v0.1.1/npc-stroller/stroller-west.png",
+    "width": 160,
+    "height": 200
+  },
+  {
+    "key": "npc-surfer/surfer-east",
+    "path": "/sprites/v0.1.1/npc-surfer/surfer-east.png",
+    "width": 160,
+    "height": 200
+  },
+  {
+    "key": "npc-surfer/surfer-north",
+    "path": "/sprites/v0.1.1/npc-surfer/surfer-north.png",
+    "width": 160,
+    "height": 200
+  },
+  {
+    "key": "npc-surfer/surfer-south",
+    "path": "/sprites/v0.1.1/npc-surfer/surfer-south.png",
+    "width": 160,
+    "height": 200
+  },
+  {
+    "key": "npc-surfer/surfer-west",
+    "path": "/sprites/v0.1.1/npc-surfer/surfer-west.png",
+    "width": 160,
+    "height": 200
+  },
+  {
+    "key": "npc-vacationer/vacationer-east",
+    "path": "/sprites/v0.1.1/npc-vacationer/vacationer-east.png",
+    "width": 160,
+    "height": 200
+  },
+  {
+    "key": "npc-vacationer/vacationer-north",
+    "path": "/sprites/v0.1.1/npc-vacationer/vacationer-north.png",
+    "width": 160,
+    "height": 200
+  },
+  {
+    "key": "npc-vacationer/vacationer-south",
+    "path": "/sprites/v0.1.1/npc-vacationer/vacationer-south.png",
+    "width": 160,
+    "height": 200
+  },
+  {
+    "key": "npc-vacationer/vacationer-west",
+    "path": "/sprites/v0.1.1/npc-vacationer/vacationer-west.png",
+    "width": 160,
+    "height": 200
+  },
+  {
+    "key": "piggy/piggy-east-blink",
+    "path": "/sprites/v0.1.1/piggy/piggy-east-blink.png",
+    "width": 256,
+    "height": 320
+  },
+  {
+    "key": "piggy/piggy-east-walk1",
+    "path": "/sprites/v0.1.1/piggy/piggy-east-walk1.png",
+    "width": 256,
+    "height": 320
+  },
+  {
+    "key": "piggy/piggy-east-walk2",
+    "path": "/sprites/v0.1.1/piggy/piggy-east-walk2.png",
+    "width": 256,
+    "height": 320
+  },
+  {
     "key": "piggy/piggy-east",
     "path": "/sprites/v0.1.1/piggy/piggy-east.png",
+    "width": 256,
+    "height": 320
+  },
+  {
+    "key": "piggy/piggy-north-blink",
+    "path": "/sprites/v0.1.1/piggy/piggy-north-blink.png",
+    "width": 256,
+    "height": 320
+  },
+  {
+    "key": "piggy/piggy-north-walk1",
+    "path": "/sprites/v0.1.1/piggy/piggy-north-walk1.png",
+    "width": 256,
+    "height": 320
+  },
+  {
+    "key": "piggy/piggy-north-walk2",
+    "path": "/sprites/v0.1.1/piggy/piggy-north-walk2.png",
     "width": 256,
     "height": 320
   },
@@ -84,8 +1248,44 @@
     "height": 320
   },
   {
+    "key": "piggy/piggy-south-blink",
+    "path": "/sprites/v0.1.1/piggy/piggy-south-blink.png",
+    "width": 256,
+    "height": 320
+  },
+  {
+    "key": "piggy/piggy-south-walk1",
+    "path": "/sprites/v0.1.1/piggy/piggy-south-walk1.png",
+    "width": 256,
+    "height": 320
+  },
+  {
+    "key": "piggy/piggy-south-walk2",
+    "path": "/sprites/v0.1.1/piggy/piggy-south-walk2.png",
+    "width": 256,
+    "height": 320
+  },
+  {
     "key": "piggy/piggy-south",
     "path": "/sprites/v0.1.1/piggy/piggy-south.png",
+    "width": 256,
+    "height": 320
+  },
+  {
+    "key": "piggy/piggy-west-blink",
+    "path": "/sprites/v0.1.1/piggy/piggy-west-blink.png",
+    "width": 256,
+    "height": 320
+  },
+  {
+    "key": "piggy/piggy-west-walk1",
+    "path": "/sprites/v0.1.1/piggy/piggy-west-walk1.png",
+    "width": 256,
+    "height": 320
+  },
+  {
+    "key": "piggy/piggy-west-walk2",
+    "path": "/sprites/v0.1.1/piggy/piggy-west-walk2.png",
     "width": 256,
     "height": 320
   },

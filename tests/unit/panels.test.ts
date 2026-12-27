@@ -13,15 +13,11 @@ it('未收集的圖鑑只顯示黑色剪影與問號', () => {
     expect(html).not.toContain(dog.story)
     const locked = renderToStaticMarkup(createElement(Portrait, { dog, owned: false }))
     const color = renderToStaticMarkup(createElement(Portrait, { dog, owned: true }))
-    if (dog.id === 'berry') {
-      expect(locked).toContain('berry-south-silhouette.png')
-      expect(color).toContain('berry-south.png')
-      expect(color).not.toContain('silhouette')
-    } else {
-      expect(locked.match(/fill="[^"]+"/g)?.every((fill) => fill === 'fill="#111827"')).toBe(true)
-      expect(color).toContain(dog.coatColor)
-      expect(color).toContain(dog.accentColor)
-    }
+    const prefix = `chihuahua-${dog.id}/${dog.id}-south`
+    expect(locked).toContain(prefix + '-silhouette.png')
+    expect(locked).not.toContain(prefix + '.png')
+    expect(color).toContain(prefix + '.png')
+    expect(color).not.toContain('silhouette')
   }
 })
 it('菜單列出四階段所有品項', () => {

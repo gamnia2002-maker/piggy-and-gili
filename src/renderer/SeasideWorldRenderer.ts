@@ -1,5 +1,4 @@
 import { Application, Sprite, Texture } from 'pixi.js'
-import { chihuahuas } from '../data/chihuahuas'
 import { menus } from '../data/menus'
 import { isInsideHouse, walkable, zoneAt, type Point } from '../data/mapLayout'
 import { definition, footprint } from '../engine/layout'
@@ -7,10 +6,23 @@ import { useGameStore } from '../state/useGameStore'
 import { advance } from '../ui/order'
 import { cell, iso } from './isoMath'
 import { Art, cream, ink, noise, wood } from './art'
-import { dogArt, person } from './characters'
-import { getBerrySprite, getGiliSprite, getPiggySprite, preloadV011Sprites, type Facing } from './sprites'
+import {
+  getChihuahuaSprite,
+  getGiliSprite,
+  getNpcSprite,
+  getPiggySprite,
+  npcIds,
+  preloadV011Sprites,
+  type Facing,
+} from './sprites'
 
-const legacyFacing = { south: 'down', north: 'up', west: 'left', east: 'right' } as const
+const walkCycle = ['idle', 'walk1', 'idle', 'walk2'] as const
+function customerFor(orderId: string) {
+  let hash = 0
+  for (const char of orderId) hash = (Math.imul(hash, 31) + char.charCodeAt(0)) >>> 0
+  return npcIds[hash % npcIds.length]
+}
+
 const state = useGameStore.getState
 function layer(w: number, h: number) {
   const canvas = document.createElement('canvas')
@@ -309,18 +321,15 @@ export class SeasideWorldRenderer {
             p.y += dy * f
           }
           this.motion.set(id, p)
-          return { p, step: len > 1 ? Math.sin(t * 17) : 0 }
+          return { p, moving: len > 0.4 }
         }
         for (const pet of s.pets) {
-          const { p, step } = move(pet.id, pet.position)
-          const berry = pet.id === 'berry' ? getBerrySprite(p.dir) : null
-          if (berry) {
-            a.at(p.x, p.y - Math.abs(step) * 2, () =>
-              c.drawImage(berry, -25, -(50 * 226) / 256, 50, 50),
-            )
-          } else {
-            a.at(p.x, p.y + step * 2, () =>
-              dogArt(a, chihuahuas.find((d) => d.id === pet.id)!),
+          const { p, moving } = move(pet.id, pet.position)
+          const dog = getChihuahuaSprite(pet.id, p.dir)
+          const bounce = moving ? Math.abs(Math.sin(t * 17)) * 2 : 0
+          if (dog) {
+            a.at(p.x, p.y - bounce, () =>
+              c.drawImage(dog, -25, -(50 * 226) / 256, 50, 50),
             )
           }
           if (inside || !isInsideHouse(pet.position.x, pet.position.y))
@@ -362,7 +371,12 @@ export class SeasideWorldRenderer {
             const p = iso([12.6, 14.6, 16.6, 18.6][i], 15.6),
               m = menus.find((m) => m.id === o.menuId)!
             a.at(p.x, p.y, () => {
-              person(a, ['#ee6552', '#80af50', '#ae83cf', '#4b95c7'][i], legacyFacing.south, 0, +sun)
+              const customer = getNpcSprite(customerFor(o.id), 'south')
+              if (customer) {
+                const height = 79 + Math.sin(t * 2.2 + i) * 0.85
+                a.oval(0, 1, 13, 3.4, '#65483e33')
+                c.drawImage(customer, -31.6, -(height * 293) / 320, 63.2, height)
+              }
               a.rect(-21, -112, 42, 40, 12, cream, ink)
               if (m.category === 'drink') {
                 a.poly(m.iconColor, [-9, -103, 9, -103, 6, -87, -6, -87], ink, 1.6)
@@ -386,12 +400,16 @@ export class SeasideWorldRenderer {
             this.hits.push({ p, h: 115, action: () => advance(o) })
           })
         for (const id of ['GiLi', 'Piggy'] as const) {
-          const { p, step } = move(id, s.players[id].position)
+          const { p, moving } = move(id, s.players[id].position)
           if (!inside && isInsideHouse(s.players[id].position.x, s.players[id].position.y)) continue
-          const playerSprite = id === 'Piggy' ? getPiggySprite(p.dir) : getGiliSprite(p.dir)
+          const piggy = id === 'Piggy'
+          const blink = (t + (piggy ? 0 : 1.7)) % (piggy ? 4.1 : 5.3) < 0.15
+          const pose = moving ? walkCycle[Math.floor(t * 9) % 4] : blink ? 'blink' : 'idle'
+          const sprite = piggy ? getPiggySprite : getGiliSprite
+          const playerSprite = sprite(p.dir, pose) ?? sprite(p.dir)
           if (playerSprite) {
-            const height = 86 * (step ? 1 : 1 + Math.sin(t * 2.4) * 0.009)
-            a.at(p.x, p.y - Math.abs(step) * 3.5, () =>
+            const height = 86 * (moving ? 1 : 1 + Math.sin(t * 2.4) * 0.009)
+            a.at(p.x, p.y, () =>
               c.drawImage(playerSprite, -34.4, -(height * 292) / 320, 68.8, height),
             )
           }
@@ -399,7 +417,6 @@ export class SeasideWorldRenderer {
             p.x,
             p.y,
             () => {
-              if (!playerSprite) person(a, id, legacyFacing[p.dir], step, sun ? 3 : 0)
               const active = s.active === id,
                 w = active ? 58 : 118
               a.at(

@@ -38,8 +38,8 @@ function encodeRgbaToPng(width, height, rgba) {
   const ihdr = Buffer.alloc(13)
   ihdr.writeUInt32BE(width, 0)
   ihdr.writeUInt32BE(height, 4)
-  ihdr[8] = 8 // bit depth
-  ihdr[9] = 6 // color type RGBA
+  ihdr[8] = 8 // 位元深度
+  ihdr[9] = 6 // 含透明度的真彩色
   ihdr[10] = 0
   ihdr[11] = 0
   ihdr[12] = 0
@@ -48,7 +48,7 @@ function encodeRgbaToPng(width, height, rgba) {
   const raw = Buffer.alloc((stride + 1) * height)
   for (let y = 0; y < height; y++) {
     const rowStart = y * (stride + 1)
-    raw[rowStart] = 0 // filter type None
+    raw[rowStart] = 0 // 不使用濾波器
     rgba.copy(raw, rowStart + 1, y * stride, (y + 1) * stride)
   }
   const idat = zlib.deflateSync(raw, { level: 9 })
@@ -72,7 +72,7 @@ function walkSvg(dir, out = []) {
 
 const svgs = walkSvg(SRC_ROOT).sort()
 if (svgs.length === 0) {
-  console.log('No SVG files found in art/characters/')
+  console.log('找不到角色向量圖')
   process.exit(0)
 }
 
@@ -86,8 +86,11 @@ for (const svgPath of svgs) {
   fs.mkdirSync(path.dirname(outPng), { recursive: true })
 
   const svgText = fs.readFileSync(svgPath, 'utf8')
+  const folder = path.dirname(rel)
+  const dog = folder.startsWith('chihuahua-')
+  const compact = folder.startsWith('npc-') || (dog && folder !== 'chihuahua-berry')
   const resvg = new Resvg(svgText, {
-    fitTo: { mode: 'original' },
+    fitTo: compact ? { mode: 'width', value: 160 } : { mode: 'original' },
   })
   const rendered = resvg.render()
   const pngBuf = rendered.asPng()
@@ -99,13 +102,13 @@ for (const svgPath of svgs) {
     height: rendered.height,
   })
 
-  if (rel.toLowerCase().includes('chihuahua')) {
+  if (dog) {
     const pixels = Buffer.from(rendered.pixels)
     for (let i = 0; i < pixels.length; i += 4) {
       pixels[i] = 0
       pixels[i + 1] = 0
       pixels[i + 2] = 0
-      // Keep original alpha channel for pixel-accurate silhouette
+      // 保留原圖的透明度
     }
     const silPng = encodeRgbaToPng(rendered.width, rendered.height, pixels)
     const outSil = path.join(OUT_ROOT, relNoExt + '-silhouette.png')
@@ -120,4 +123,4 @@ for (const svgPath of svgs) {
 }
 
 fs.writeFileSync(path.join(OUT_ROOT, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n')
-console.log(`Baked ${svgs.length} SVG(s) into ${manifest.length} PNG asset(s) under public/sprites/v0.1.1/`)
+console.log(`已將 ${svgs.length} 張向量圖烘焙為 ${manifest.length} 張貼圖`)
