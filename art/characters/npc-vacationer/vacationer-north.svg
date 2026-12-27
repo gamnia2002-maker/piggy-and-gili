@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="320" viewBox="0 0 256 320">
+<defs><radialGradient id="skin" cx="29%" cy="19%" r="85%"><stop stop-color="#ffe7d2"/><stop offset=".55" stop-color="#FFDCBD"/><stop offset="1" stop-color="#d4b79d"/></radialGradient>
+<radialGradient id="hair" cx="29%" cy="19%" r="85%"><stop stop-color="#a67f75"/><stop offset=".55" stop-color="#7C4334"/><stop offset="1" stop-color="#67382b"/></radialGradient>
+<radialGradient id="cloth" cx="29%" cy="19%" r="85%"><stop stop-color="#ffb9b8"/><stop offset=".55" stop-color="#FF9896"/><stop offset="1" stop-color="#d47e7d"/></radialGradient>
+<radialGradient id="pants" cx="29%" cy="19%" r="85%"><stop stop-color="#ffb9b8"/><stop offset=".55" stop-color="#FF9896"/><stop offset="1" stop-color="#d47e7d"/></radialGradient>
+</defs>
+<g stroke="#65483E" stroke-linejoin="round" stroke-linecap="round">
+<g transform="translate(128 0) scale(1 1)"><g transform="translate(-23 0) scale(1 1)"><path d="M-15 223H15L13 279H-13Z" fill="url(#skin)" stroke="#65483E" stroke-width="3.5"/>
+<path d="M-16 269Q0 264 16 269Q28 293 8 293H-8Q-28 293 -16 269Z" fill="#B5724E" stroke="#65483E" stroke-width="3.5"/>
+<path d="M-17 285Q0 290 17 285" fill="none" stroke="#FFF9EA" stroke-width="3"/>
+</g>
+<g transform="translate(23 0) scale(1 1)"><path d="M-15 223H15L13 279H-13Z" fill="url(#skin)" stroke="#65483E" stroke-width="3.5"/>
+<path d="M-16 269Q0 264 16 269Q28 293 8 293H-8Q-28 293 -16 269Z" fill="#B5724E" stroke="#65483E" stroke-width="3.5"/>
+<path d="M-17 285Q0 290 17 285" fill="none" stroke="#FFF9EA" stroke-width="3"/>
+</g>
+<g transform="translate(-48 0) scale(1 1)"><path d="M-14 168Q-23 225 -5 225Q15 228 13 175Q13 142 -1 148Q-14 151 -14 168Z" fill="url(#skin)" stroke="#65483E" stroke-width="3.5"/>
+<path d="M-17 179Q-18 148 0 148Q19 148 17 181Z" fill="url(#cloth)" stroke="#65483E" stroke-width="3.5"/>
+<path d="M-13 174L12 176" fill="none" stroke="#FFF9EA" stroke-width="2"/>
+</g>
+<g transform="translate(48 0) scale(1 1)"><path d="M-14 168Q-23 225 -5 225Q15 228 13 175Q13 142 -1 148Q-14 151 -14 168Z" fill="url(#skin)" stroke="#65483E" stroke-width="3.5"/>
+<path d="M-17 179Q-18 148 0 148Q19 148 17 181Z" fill="url(#cloth)" stroke="#65483E" stroke-width="3.5"/>
+<path d="M-13 174L12 176" fill="none" stroke="#FFF9EA" stroke-width="2"/>
+</g>
+<g transform="translate(0 0) scale(1 1)"><path d="M-40 200H40L45 245L5 248L0 233L-5 248L-45 245Z" fill="url(#pants)" stroke="#65483E" stroke-width="3.5"/>
+<path d="M-27 137Q-41 154 -34 184L-61 246Q0 269 61 246L34 184Q41 154 27 137Z" fill="url(#cloth)" stroke="#65483E" stroke-width="3.5"/>
+</g>
+<path d="M-30 184Q0 189 30 184M-45 238Q0 251 45 238" fill="none" stroke="#FFF9EA" stroke-width="5"/>
+<g transform="translate(-29 210) scale(0.51 0.51)"><g transform="rotate(0)"><ellipse cx="0" cy="-8" rx="5" ry="7" fill="#FFF9EA" stroke-width="1.5"/>
+</g><g transform="rotate(60)"><ellipse cx="0" cy="-8" rx="5" ry="7" fill="#FFF9EA" stroke-width="1.5"/>
+</g><g transform="rotate(120)"><ellipse cx="0" cy="-8" rx="5" ry="7" fill="#FFF9EA" stroke-width="1.5"/>
+</g><g transform="rotate(180)"><ellipse cx="0" cy="-8" rx="5" ry="7" fill="#FFF9EA" stroke-width="1.5"/>
+</g><g transform="rotate(240)"><ellipse cx="0" cy="-8" rx="5" ry="7" fill="#FFF9EA" stroke-width="1.5"/>
+</g><g transform="rotate(300)"><ellipse cx="0" cy="-8" rx="5" ry="7" fill="#FFF9EA" stroke-width="1.5"/>
+</g><ellipse cx="0" cy="0" rx="6" ry="6" fill="#FFCE51" stroke-width="2"/>
+</g>
+<g transform="translate(0 215) scale(0.51 0.51)"><g transform="rotate(0)"><ellipse cx="0" cy="-8" rx="5" ry="7" fill="#FFF9EA" stroke-width="1.5"/>
+</g><g transform="rotate(60)"><ellipse cx="0" cy="-8" rx="5" ry="7" fill="#FFF9EA" stroke-width="1.5"/>
+</g><g transform="rotate(120)"><ellipse cx="0" cy="-8" rx="5" ry="7" fill="#FFF9EA" stroke-width="1.5"/>
+</g><g transform="rotate(180)"><ellipse cx="0" cy="-8" rx="5" ry="7" fill="#FFF9EA" stroke-width="1.5"/>
+</g><g transform="rotate(240)"><ellipse cx="0" cy="-8" rx="5" ry="7" fill="#FFF9EA" stroke-width="1.5"/>
+</g><g transform="rotate(300)"><ellipse cx="0" cy="-8" rx="5" ry="7" fill="#FFF9EA" stroke-width="1.5"/>
+</g><ellipse cx="0" cy="0" rx="6" ry="6" fill="#FFCE51" stroke-width="2"/>
+</g>
+<g transform="translate(29 210) scale(0.51 0.51)"><g transform="rotate(0)"><ellipse cx="0" cy="-8" rx="5" ry="7" fill="#FFF9EA" stroke-width="1.5"/>
+</g><g transform="rotate(60)"><ellipse cx="0" cy="-8" rx="5" ry="7" fill="#FFF9EA" stroke-width="1.5"/>
+</g><g transform="rotate(120)"><ellipse cx="0" cy="-8" rx="5" ry="7" fill="#FFF9EA" stroke-width="1.5"/>
+</g><g transform="rotate(180)"><ellipse cx="0" cy="-8" rx="5" ry="7" fill="#FFF9EA" stroke-width="1.5"/>
+</g><g transform="rotate(240)"><ellipse cx="0" cy="-8" rx="5" ry="7" fill="#FFF9EA" stroke-width="1.5"/>
+</g><g transform="rotate(300)"><ellipse cx="0" cy="-8" rx="5" ry="7" fill="#FFF9EA" stroke-width="1.5"/>
+</g><ellipse cx="0" cy="0" rx="6" ry="6" fill="#FFCE51" stroke-width="2"/>
+</g>
+<ellipse cx="-57" cy="110" rx="12" ry="14" fill="url(#skin)" stroke-width="3"/>
+<ellipse cx="57" cy="110" rx="12" ry="14" fill="url(#skin)" stroke-width="3"/>
+<path d="M-58 80C-65 127 -45 146 0 146S65 127 58 80Z" fill="url(#skin)" stroke="#65483E" stroke-width="3.5"/>
+<path d="M-59 107Q-75 30 0 36Q73 31 60 108L66 172Q44 189 23 179Q-8 192 -24 180Q-50 189 -66 172Z" fill="url(#hair)" stroke="#65483E" stroke-width="3.5"/>
+</g>
+</g></svg>

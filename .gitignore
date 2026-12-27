@@ -6,3 +6,4 @@ playwright-report/
 .codex-logs/
 *.log
 .DS_Store
+artifacts/
