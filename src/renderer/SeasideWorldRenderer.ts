@@ -5,6 +5,9 @@ import { definition, footprint } from '../engine/layout'
 import { useGameStore } from '../state/useGameStore'
 import { advance } from '../ui/order'
 import { cell, iso } from './isoMath'
+import { clampCamera, clampScale, pinchView, type View } from './gesture'
+import { visitorAlpha, Visitors } from './visitors'
+import { sound } from '../audio/sound'
 import { Art, cream, ink, noise, wood } from './art'
 import {
   getChihuahuaSprite,
@@ -51,6 +54,8 @@ export class SeasideWorldRenderer {
   private lighting = ''
   private hits: { p: Point; action: () => void; h: number }[] = []
   private motion = new Map<string, Point & { dir: Facing }>()
+  private visitors = new Visitors()
+  private payments: { p: Point; income: number; start: number }[] = []
   private hearts: { p: Point; start: number }[] = []
   private stopped = false
   private frame = 0
@@ -98,38 +103,71 @@ export class SeasideWorldRenderer {
     this.scale = mode === 'all' ? Math.min(h / 938, w / 680, 1.42) : Math.min(h / 540, w / 465, 1.85)
     if (mode === 'all' && w < 600) this.camera = { x: -65, y: 298 }
   }
+  view(): View {
+    return { camera: { ...this.camera }, scale: this.scale }
+  }
   zoom(k: number, x = this.width / 2, y = this.height / 2) {
     const s = this.scale
-    this.scale = Math.max(0.25, Math.min(2.8, s * k))
+    this.scale = clampScale(s * k)
     this.camera.x += (x - this.width / 2) * (1 / s - 1 / this.scale)
     this.camera.y += (y - this.height / 2) * (1 / s - 1 / this.scale)
   }
   private events() {
     const c = this.canvas
+    const fingers = new Map<number, Point>()
+    let pinch: { view: View; from: [Point, Point] } | undefined
     let down: Point | undefined,
       drag = false,
       origin: Point
     c.onpointerdown = (e) => {
       c.setPointerCapture(e.pointerId)
-      down = { x: e.clientX, y: e.clientY }
+      const point = { x: e.clientX, y: e.clientY }
+      fingers.set(e.pointerId, point)
+      if (fingers.size > 2) return
+      if (fingers.size === 2) {
+        const [a, b] = fingers.values()
+        pinch = { view: this.view(), from: [a, b] }
+        drag = true
+        return
+      }
+      down = point
       origin = { ...this.camera }
       drag = false
     }
     c.onpointermove = (e) => {
+      if (!fingers.has(e.pointerId)) return
+      fingers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+      if (pinch) {
+        const [a, b] = fingers.values()
+        Object.assign(this, pinchView(pinch.view, pinch.from, [a, b], { width: this.width, height: this.height }))
+        return
+      }
       if (!down) return
       const dx = e.clientX - down.x,
         dy = e.clientY - down.y
       if (Math.hypot(dx, dy) > 6) drag = true
       if (drag)
-        this.camera = {
-          x: Math.max(-640, Math.min(875, origin.x - dx / this.scale)),
-          y: Math.max(-120, Math.min(820, origin.y - dy / this.scale)),
-        }
+        this.camera = clampCamera({ x: origin.x - dx / this.scale, y: origin.y - dy / this.scale })
     }
-    c.onpointercancel = () => {
-      down = undefined
+    // 雙指放開其中一指後，剩下的手指接續拖曳，不會誤觸地面。
+    const lift = (id: number) => {
+      fingers.delete(id)
+      if (fingers.size >= 2) {
+        const [a, b] = fingers.values()
+        pinch = { view: this.view(), from: [a, b] }
+        return true
+      }
+      if (!pinch) return false
+      pinch = undefined
+      down = [...fingers.values()][0]
+      origin = { ...this.camera }
+      return true
+    }
+    c.onpointercancel = (e) => {
+      if (!lift(e.pointerId)) down = undefined
     }
     c.onpointerup = (e) => {
+      if (lift(e.pointerId)) return
       if (!down) return
       down = undefined
       if (drag) return
@@ -337,8 +375,10 @@ export class SeasideWorldRenderer {
               p,
               h: 44,
               action: () => {
-                if (state().interact(pet.id, 'pet'))
+                if (state().interact(pet.id, 'pet')) {
+                  sound.play('bark')
                   this.hearts.push({ p: { ...p }, start: performance.now() / 1000 })
+                }
               },
             })
         }
@@ -365,18 +405,41 @@ export class SeasideWorldRenderer {
           ])
             a.tile(x, y, () => a.glow(0, -55, 77))
         }
-        s.orders
-          .filter((o) => o.status !== 'completed')
-          .forEach((o, i) => {
-            const p = iso([12.6, 14.6, 16.6, 18.6][i], 15.6),
-              m = menus.find((m) => m.id === o.menuId)!
+        const bubbles: (() => void)[] = []
+        const actors: { y: number; draw: () => void }[] = []
+        for (const { position, income } of this.visitors.update(s.orders, dt))
+          this.payments.push({ p: iso(position.x, position.y), income, start: t })
+        for (const v of this.visitors.list) {
+          const p = iso(v.position.x, v.position.y),
+            o = s.orders.find((o) => o.id === v.id),
+            m = menus.find((m) => m.id === o?.menuId)
+          const walking = v.phase !== 'waiting' || v.path.length > 0
+          actors.push({
+            y: p.y,
+            draw: () =>
+              a.at(p.x, p.y, () => {
+                c.save()
+                c.globalAlpha = visitorAlpha(v)
+                const customer = getNpcSprite(customerFor(v.id), v.dir) ?? getNpcSprite(customerFor(v.id), 'south')
+                if (customer) {
+                  const height = walking ? 79 : 79 + Math.sin(t * 2.2 + v.slot) * 0.85
+                  a.oval(0, 1, 13, 3.4, '#65483e33')
+                  c.save()
+                  if (walking) {
+                    c.translate(0, -Math.abs(Math.sin(t * 9)) * 3)
+                    c.rotate(Math.sin(t * 9) * 0.05)
+                  }
+                  c.drawImage(customer, -31.6, -(height * 293) / 320, 63.2, height)
+                  c.restore()
+                }
+                c.restore()
+              }),
+          })
+          if (v.phase === 'leaving' || !o || !m) continue
+          this.hits.push({ p, h: 115, action: () => advance(o) })
+          if (v.phase === 'arriving') continue
+          bubbles.push(() =>
             a.at(p.x, p.y, () => {
-              const customer = getNpcSprite(customerFor(o.id), 'south')
-              if (customer) {
-                const height = 79 + Math.sin(t * 2.2 + i) * 0.85
-                a.oval(0, 1, 13, 3.4, '#65483e33')
-                c.drawImage(customer, -31.6, -(height * 293) / 320, 63.2, height)
-              }
               a.rect(-21, -112, 42, 40, 12, cream, ink)
               if (m.category === 'drink') {
                 a.poly(m.iconColor, [-9, -103, 9, -103, 6, -87, -6, -87], ink, 1.6)
@@ -396,9 +459,9 @@ export class SeasideWorldRenderer {
                 2,
                 o.status === 'ready' ? '#1ea47b' : '#f2995d',
               )
-            })
-            this.hits.push({ p, h: 115, action: () => advance(o) })
-          })
+            }),
+          )
+        }
         for (const id of ['GiLi', 'Piggy'] as const) {
           const { p, moving } = move(id, s.players[id].position)
           if (!inside && isInsideHouse(s.players[id].position.x, s.players[id].position.y)) continue
@@ -409,11 +472,15 @@ export class SeasideWorldRenderer {
           const playerSprite = sprite(p.dir, pose) ?? sprite(p.dir)
           if (playerSprite) {
             const height = 86 * (moving ? 1 : 1 + Math.sin(t * 2.4) * 0.009)
-            a.at(p.x, p.y, () =>
-              c.drawImage(playerSprite, -34.4, -(height * 292) / 320, 68.8, height),
-            )
+            actors.push({
+              y: p.y,
+              draw: () =>
+                a.at(p.x, p.y, () =>
+                  c.drawImage(playerSprite, -34.4, -(height * 292) / 320, 68.8, height),
+                ),
+            })
           }
-          a.at(
+          bubbles.push(() => a.at(
             p.x,
             p.y,
             () => {
@@ -430,8 +497,11 @@ export class SeasideWorldRenderer {
               )
             },
             1.12,
-          )
+          ))
         }
+        // 依腳底位置排序，走在前方的人才會遮住後方的人。
+        actors.sort((p, q) => p.y - q.y).forEach(({ draw }) => draw())
+        for (const draw of bubbles) draw()
         if (selection?.target && selected) {
           const { target, rotated, reason } = selection
           const cells = footprint({ ...selected, placement: { ...target, rotated } })
@@ -454,6 +524,17 @@ export class SeasideWorldRenderer {
               a.oval(0, -20, 13, 13, cream, '#cc1e26', 4)
               a.line('#cc1e26', 4, -9, -29, 9, -11)
             })
+        }
+        this.payments = this.payments.filter((v) => t - v.start < 1.4)
+        for (const { p, income, start } of this.payments) {
+          const age = t - start
+          a.at(p.x, p.y - 96 - age * 34, () => {
+            c.save()
+            c.globalAlpha = Math.min(1, (1.4 - age) * 2)
+            a.rect(-35, -13, 70, 26, 13, '#593825', '#ffcf59')
+            a.text('+' + income + ' G', 0, 1, 15, '#ffe08a')
+            c.restore()
+          })
         }
         this.hearts = this.hearts.filter((h) => t - h.start < 1)
         for (const h of this.hearts)

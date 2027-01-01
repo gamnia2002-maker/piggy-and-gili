@@ -71,3 +71,12 @@
   ・新增 GitHub Pages 部署流程 `.github/workflows/deploy-pages.yml`（觸發於推送至 `main` 與手動 `workflow_dispatch`，Node 24、`npm ci`、`npm run build`，以 `actions/upload-pages-artifact@v3` 上傳 `dist`、`actions/deploy-pages@v4` 部署；Vite `base` 已設為 `/piggy-and-gili/`）。
   ・PR #1（`feat/v0.1-mvp`）隨後併入 `main`，正式試玩網址：`https://gamnia2002-maker.github.io/piggy-and-gili/`，供 Gary 以 iPhone Safari 實機試玩確認。
   ・本次合併與部署未呼叫 Codex 或 Claude Code（Codex 0 non-cached tokens、Claude Code 0%）。
+
+## v0.1.2 手感與生命力
+・2027-01-01：Gary 核准方向，改由 Claude Code 於 `claude/great-hamilton-u81i6e` 分支開發，待核准後才合併至 `main`。
+・雙指縮放（`src/renderer/gesture.ts`）：兩指中心的世界座標固定，縮放與平移同時成立；放開一指可接續拖曳，不會誤觸地面。
+・顧客走位（`src/renderer/visitors.ts`）：由入口走到點餐處、依序遞補、付款後由出口離場並浮出實收金額；純畫面表現，不寫入存檔，也不影響訂單計時。角色改依腳底位置排序遮擋。
+・盲盒開箱（`src/ui/Unbox.tsx`）：搖晃、揭曉、稀有度光暈與粒子，點一下可略過；碎片兌換直接揭曉；支援系統「減少動態效果」。
+・聲音（`src/audio/`）：Web Audio 即時合成音效與海浪環境音，不下載音檔；縮放列新增開關，設定獨立存於 `localStorage`，切到背景自動暫停。
+・主畫面圖示：`art/icon/app-icon.svg` 以 `npm run bake:icons` 產出 PNG，搭配 `manifest.webmanifest`；未加入離線快取。
+・已知待辦：餐車櫃檯格位與車身重疊，夥伴走到調酒台時會疊在車身前方（v0.1 既有問題），需重新規劃餐車碰撞範圍與工作站位置。

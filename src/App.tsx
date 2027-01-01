@@ -11,22 +11,29 @@ import {
   Plus,
   Sun,
   Sunset,
+  Volume2,
+  VolumeX,
   X,
 } from 'lucide-react'
+import { cuesFor } from './audio/cues'
+import { sound } from './audio/sound'
 import { isInsideHouse } from './data/mapLayout'
 import type { Lighting } from './engine/types'
 import { definition } from './engine/layout'
 import { useGameStore as useGame } from './state/useGameStore'
 import { SeasideWorldRenderer } from './renderer/SeasideWorldRenderer'
+import type { View } from './renderer/gesture'
 import { Badge, DockIcon } from './ui/Icons'
 import { Codex, Decor, Menu, Orders, steps } from './ui/Panels'
 const panels = { orders: '訂單', menu: '菜單', decor: '佈置', codex: '圖鑑' }
 type Panel = keyof typeof panels | null
 type Destination = 'house' | 'bar'
+const gestures = ['pointerup', 'click', 'keydown'] as const
 declare global {
   interface Window {
     __PIGGY_GILI__?: {
       getState: typeof useGame.getState
+      getView: () => View
       grantCoinsForTest: (amount: number) => void
       openPanel: (p: Panel) => void
       quickTravel: (to: Destination) => void
@@ -38,6 +45,7 @@ export default function App() {
   const s = useGame(),
     w = s.world,
     sel = s.selection
+  const [muted, setMuted] = useState(sound.muted)
   const [failed, setFailed] = useState(false)
   const [zone, setZone] = useState<Destination>('bar')
   const [panel, setPanel] = useState<Panel>(null)
@@ -71,6 +79,7 @@ export default function App() {
       }
       window.__PIGGY_GILI__ = {
         getState: useGame.getState,
+        getView: () => world.view(),
         openPanel,
         quickTravel,
         setLighting: game.setLighting,
@@ -90,15 +99,24 @@ export default function App() {
         last = now
       }, 250)
     })
+    const unhear = useGame.subscribe((next, prev) => {
+      for (const cue of cuesFor(prev, next)) sound.play(cue)
+    })
     function save() {
       void game.flush()
+    }
+    function visibility() {
+      save()
+      if (document.hidden) sound.pause()
+      else sound.unlock()
     }
     function escape(e: KeyboardEvent) {
       if (e.key === 'Escape') openPanel(null)
     }
     window.addEventListener('pagehide', save)
     window.addEventListener('keydown', escape)
-    document.addEventListener('visibilitychange', save)
+    document.addEventListener('visibilitychange', visibility)
+    for (const type of gestures) window.addEventListener(type, sound.unlock)
     return () => {
       stopped = true
       world.destroy()
@@ -106,7 +124,10 @@ export default function App() {
       delete window.__PIGGY_GILI__
       window.removeEventListener('pagehide', save)
       window.removeEventListener('keydown', escape)
-      document.removeEventListener('visibilitychange', save)
+      document.removeEventListener('visibilitychange', visibility)
+      for (const type of gestures) window.removeEventListener(type, sound.unlock)
+      unhear()
+      sound.pause()
     }
   }, [])
   useEffect(() => {
@@ -205,6 +226,15 @@ export default function App() {
             <Icon size={21} />
           </button>
         ))}
+        <button
+          aria-label={muted ? '開啟聲音' : '關閉聲音'}
+          onClick={() => {
+            sound.setMuted(!muted)
+            setMuted(!muted)
+          }}
+        >
+          {muted ? <VolumeX size={21} /> : <Volume2 size={21} />}
+        </button>
       </div>
       {sel && current ? (
         <div className="place glass">

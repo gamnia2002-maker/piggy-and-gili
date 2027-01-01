@@ -1,13 +1,15 @@
 import { createPortal } from 'react-dom'
 import { useState } from 'react'
-import { X, Gift, Check } from 'lucide-react'
+import { Gift, Check } from 'lucide-react'
 import { menus, stages } from '../data/menus'
 import { furniture, type Zone } from '../data/furniture'
 import { chihuahuas, rarityOrder } from '../data/chihuahuas'
 import { affinity, exchangeCost, drawPrice } from '../engine/gacha'
 import { orderLimit } from '../engine/orders'
 import { useGameStore as useGame } from '../state/useGameStore'
+import { sound } from '../audio/sound'
 import { Portrait } from './Icons'
+import { Unbox, type Prize } from './Unbox'
 import { advance } from './order'
 
 export function Orders({ full = false }: { full?: boolean }) {
@@ -154,11 +156,17 @@ export function Codex() {
   const s = useGame(),
     { pets, pity, fragments } = s.world
   const [tab, setTab] = useState(0),
-    [prize, setPrize] = useState<ReturnType<typeof s.draw>>()
+    [prize, setPrize] = useState<Prize & { boxed: boolean }>()
   const dog = chihuahuas.find((d) => d.id === prize?.id)
   return (
     <>
-      <button className="draw" onClick={() => setPrize(s.draw())}>
+      <button
+        className="draw"
+        onClick={() => {
+          const drawn = s.draw()
+          if (drawn) setPrize({ ...drawn, boxed: true })
+        }}
+      >
         <Gift />
         開啟吉娃娃盲盒（{drawPrice} G）
       </button>
@@ -192,7 +200,12 @@ export function Codex() {
                     <progress value={pet.xp} max="280" />
                     <div className="actions">
                       {(['pet', 'feed', 'play'] as const).map((k, j) => (
-                        <button key={k} onClick={() => s.interact(d.id, k)}>
+                        <button
+                          key={k}
+                          onClick={() => {
+                            if (s.interact(d.id, k)) sound.play('bark')
+                          }}
+                        >
                           {['撫摸', '餵零食', '陪玩'][j]}
                         </button>
                       ))}
@@ -205,7 +218,7 @@ export function Codex() {
                     {!!tab && (
                       <button
                         onClick={() => {
-                          if (s.exchangePet(d.id)) setPrize({ id: d.id, isNew: true, fragments: 0 })
+                          if (s.exchangePet(d.id)) setPrize({ id: d.id, isNew: true, fragments: 0, boxed: false })
                         }}
                       >
                         兌換 {exchangeCost[r]}
@@ -220,19 +233,7 @@ export function Codex() {
       {dog &&
         prize &&
         createPortal(
-          <div className="veil" onClick={(e) => e.stopPropagation()}>
-            <div className="prize glass" role="dialog">
-              <button aria-label="關閉開箱" onClick={() => setPrize(undefined)}>
-                <X />
-              </button>
-              <Portrait dog={dog} owned />
-              <h2>{dog.name}</h2>
-              <p>
-                {prize.isNew ? '歡迎來到海邊小屋！' : '重複相遇，獲得 ' + prize.fragments + ' 枚爪印碎片'}
-              </p>
-              <button onClick={() => setPrize(undefined)}>收下</button>
-            </div>
-          </div>,
+          <Unbox dog={dog} prize={prize} boxed={prize.boxed} close={() => setPrize(undefined)} />,
           document.body,
         )}
     </>
