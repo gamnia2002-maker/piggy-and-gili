@@ -34,8 +34,8 @@ export function preloadV011Sprites() {
       ready(giliSpriteUrl(dir, pose))
     }
     ready(berrySpriteUrl(dir))
+    for (const id of npcIds) ready(npcSpriteUrl(id, dir))
   }
-  for (const id of npcIds) ready(npcSpriteUrl(id, 'south'))
 }
 
 export const getPiggySprite = (dir: Facing, pose: Pose = 'idle') => ready(piggySpriteUrl(dir, pose))
